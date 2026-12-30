@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Deportivo Maldonado — Tercera División</title>
+  <script>
+    // Para otro equipo, cambiá solo este nombre
+    const EQUIPO = 'Deportivo Maldonado — Tercera División';
+    const SUF = EQUIPO === 'Deportivo Maldonado — Tercera División' ? '' : '_' + EQUIPO;
+    const PLANTEL = SUF ? [] : [{"nombre": "Martin Barrales", "posicion": "Golero", "nacimiento": "2010"}, {"nombre": "Felipe Garcia", "posicion": "Golero", "nacimiento": "2008"}, {"nombre": "Blake Rawlik", "posicion": "Golero", "nacimiento": "2006"}, {"nombre": "Facundo Brandon", "posicion": "Zaguero", "nacimiento": "2009"}, {"nombre": "Matias Martinicorena", "posicion": "Zaguero", "nacimiento": "2009"}, {"nombre": "Maxi Rodriguez", "posicion": "Zaguero", "nacimiento": "2009"}, {"nombre": "Ezequiel Ginares", "posicion": "Zaguero", "nacimiento": "2008"}, {"nombre": "Federico Riveron", "posicion": "Zaguero", "nacimiento": "2007"}, {"nombre": "Ezequiel Silvera", "posicion": "Zaguero", "nacimiento": "2007"}, {"nombre": "Facundo Musto", "posicion": "Lateral", "nacimiento": "2009"}, {"nombre": "Alexander Abalo", "posicion": "Lateral", "nacimiento": "2007"}, {"nombre": "Facundo Sequeira", "posicion": "Lateral", "nacimiento": "2010"}, {"nombre": "German Petryk", "posicion": "Lateral", "nacimiento": "2007"}, {"nombre": "Francisco Mendoza", "posicion": "Lateral", "nacimiento": "2007"}, {"nombre": "Thiago Villar", "posicion": "Mediocampista", "nacimiento": "2007"}, {"nombre": "Mariano Alanis", "posicion": "Mediocampista", "nacimiento": "2009"}, {"nombre": "Benjamin Delgado", "posicion": "Mediocampista", "nacimiento": "2010"}, {"nombre": "Valentin Silvera", "posicion": "Mediocampista", "nacimiento": "2007"}, {"nombre": "Thiago Ortega", "posicion": "Mediocampista", "nacimiento": "2008"}, {"nombre": "Gonzalo Correa", "posicion": "Mediocampista", "nacimiento": "2007"}, {"nombre": "Jaguer Pereira", "posicion": "Volante", "nacimiento": "2007"}, {"nombre": "Valentin Sienra", "posicion": "Volante", "nacimiento": "2009"}, {"nombre": "Francisco Alves", "posicion": "Volante", "nacimiento": "2008"}, {"nombre": "Geronimo Leguizamon", "posicion": "Volante", "nacimiento": "2010"}, {"nombre": "Simon Trenskenchu", "posicion": "Delantero", "nacimiento": "2009"}, {"nombre": "Valentin Barran", "posicion": "Delantero", "nacimiento": "2009"}, {"nombre": "Ignacio Traverso", "posicion": "Delantero", "nacimiento": "2008"}, {"nombre": "Vicente Mujica", "posicion": "Delantero", "nacimiento": "2009"}, {"nombre": "Camilo Presa", "posicion": "Delantero", "nacimiento": "2010"}, {"nombre": "Bruno Fernadez", "posicion": "Delantero", "nacimiento": "2007"}, {"nombre": "Guillermo Velazquez", "posicion": "Delantero", "nacimiento": "2008"}];
+  </script>
+  <meta name="claude:search" content="Deportivo Maldonado — Tercera División: planificación física y técnico-táctica 2027, con pretemporada, evaluaciones, fuerza, microciclos con gráficas, calculadora de tareas y plantel de 31 jugadores.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Font Awesome for Sports Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // Tailwind custom configuration colors
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            depor: {
+              red: '#DC2626',
+              redDark: '#991B1B',
+              green: '#16A34A',
+              greenDark: '#14532D',
+              dark: '#0B1120',
+              panel: '#111827',
+              card: '#1F2937',
+              border: '#374151',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    #tab-crear .dia>summary{display:none}
+    .chips{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .chips button{background:#1F2937;border:1px solid #374151;border-radius:10px;padding:6px 0;font-size:12px;font-weight:700;color:#fff}
+    .chips button.on{background:#16A34A;border-color:#4ADE80}
+    .chips small{display:block;font-weight:400;font-size:10px;opacity:.8}
+    .tarea{background:#111827;border:1px solid #374151;border-radius:12px;padding:10px}
+    .t-cab{display:flex;gap:8px;align-items:center}
+    .t-cab b{background:#DC2626;color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+    .t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
+    .t-grid label{font-size:11px;color:#9CA3AF}
+    .m-ve{text-align:right;font-size:12px;color:#4ADE80;margin-top:6px}
+    .m-res{background:#14532D;border-radius:10px;padding:10px;color:#fff!important}
+    .ev td,.ev th{border-bottom:1px solid #374151;padding:4px;font-size:12px;white-space:nowrap}
+    .ev input{background:#111827;border:1px solid #374151;border-radius:6px;padding:4px;color:#fff;width:4rem;text-align:center}
+    .ev input.nom{width:8rem;text-align:left}
+    .ev td:first-child{position:sticky;left:0;background:#1F2937}
+    .rest{overflow-x:auto;font-size:12px}.rest table{border-collapse:collapse;white-space:nowrap}.rest td,.rest th{border:1px solid #374151;padding:4px 8px}.rest h3{font-weight:700;font-size:14px}
+    :root{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+    header{top:env(safe-area-inset-top,0px)!important}
+    :root{padding-top:env(safe-area-inset-top,0px)}
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B1120;
+      color: #F3F4F6;
+    }
+    /* Custom scrollbar for tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #374151;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #DC2626;
+    }
+    .tab-active {
+      background: linear-gradient(90deg, rgba(220,38,38,0.22) 0%, rgba(22,163,74,0.12) 100%);
+      border-bottom: 2px solid #DC2626;
+      color: #FFFFFF;
+    }
+    .subtab-active {
+      background-color: #16A34A;
+      color: #FFFFFF;
+    }
+    .badge-verde { background-color: rgba(22, 163, 74, 0.2); color: #4ADE80; border: 1px solid rgba(22, 163, 74, 0.45); }
+    .badge-amarillo { background-color: rgba(234, 179, 8, 0.2); color: #FACC15; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .badge-naranja { background-color: rgba(249, 115, 22, 0.2); color: #FB923C; border: 1px solid rgba(249, 115, 22, 0.45); }
+    .badge-rojo { background-color: rgba(220, 38, 38, 0.22); color: #F87171; border: 1px solid rgba(220, 38, 38, 0.45); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-depor-panel border-b border-depor-border sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand / Crest -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-depor-red via-red-700 to-depor-green flex items-center justify-center shadow-md border border-white/10 shrink-0">
+            <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight"><span class="equipo">Deportivo Maldonado — Tercera División</span>
+            </h1>
+            <p class="text-xs text-gray-400">Planificación Física, Técnico-Táctica &amp; Evaluaciones · Temporada 2027</p>
+          </div>
+        </div>
+
+        <!-- Header Status Badges -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-depor-card border border-depor-border text-gray-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-file-pdf text-depor-red"></i>
+            3ERA DEPORTIVO - 2027.pdf
+          </span>
+          <span class="px-2.5 py-1 rounded-full bg-green-950/60 border border-green-700/50 text-green-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            Datos Normalizados
+          </span>
+        </div>
+      </div>
+
+      <!-- PRIMARY NAVIGATION TABS -->
+      <nav class="flex overflow-x-auto gap-1 -mb-px pb-1 sm:pb-0" aria-label="Módulos">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="tab-btn tab-active px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-depor-red"></i> Dashboard
+        </button>
+        <button onclick="switchTab('pretemporada')" id="nav-pretemporada" class="tab-btn text-gray-400 hover:text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-calendar-days text-depor-green"></i> Pretemporada 2027
+        </button>
+        <button onclick="switchTab('evaluaciones')" id="nav-evaluaciones" class="tab-btn text-gray-400 hover:text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-heart-pulse text-amber-400"></i> Evaluaciones
+        </button>
+        <button onclick="switchTab('fuerza')" id="nav-fuerza" class="tab-btn text-gray-400 hover:text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-dumbbell text-red-400"></i> Fuerza, Prevención &amp; HIIT
+        </button>
+        <button onclick="switchTab('microciclos')" id="nav-microciclos" class="tab-btn text-gray-400 hover:text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap transition flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-list text-emerald-400"></i> Microciclos &amp; Plantillas
+        </button>
+<button onclick="switchTab('asistencia')" id="nav-asistencia" class="tab-btn text-gray-400 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap">Asistencia y RPE</button>
+<button onclick="switchTab('micro')" id="nav-micro" class="tab-btn text-gray-400 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap">Microciclo actual</button>
+<button onclick="switchTab('meso')" id="nav-meso" class="tab-btn text-gray-400 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap">Mesociclo</button>
+<button onclick="switchTab('calc')" id="nav-calc" class="tab-btn text-gray-400 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap">Calculadora</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: DASHBOARD GENERAL (RESUMEN EJECUTIVO) -->
+    <!-- ========================================== -->
+    <section id="tab-dashboard" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Resumen Ejecutivo</h2>
+          <p class="text-sm text-gray-400">Visión integral de cargas, volúmenes y distribución de la pretemporada 2027.</p>
+        </div>
+        <span class="text-xs text-gray-400 bg-depor-card px-3 py-1.5 rounded-lg border border-depor-border">
+          <i class="fa-solid fa-layer-group text-depor-green mr-1"></i> 8 Semanas · 52 Microciclos en 2027
+        </span>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-depor-red/10 rounded-bl-full"></div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Pretemporada</span>
+            <i class="fa-solid fa-stopwatch text-depor-red text-lg"></i>
+          </div>
+          <p class="text-3xl font-extrabold text-white">8 <span class="text-base font-medium text-gray-400">Semanas</span></p>
+          <p class="text-xs text-green-400 mt-1.5 flex items-center gap-1">
+            <i class="fa-solid fa-arrow-trend-up"></i> De Introducción a Competencia
+          </p>
+        </div>
+
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-depor-green/10 rounded-bl-full"></div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Histórico Registrado</span>
+            <i class="fa-solid fa-database text-depor-green text-lg"></i>
+          </div>
+          <p class="text-3xl font-extrabold text-white">44 <span class="text-base font-medium text-gray-400">Microciclos</span></p>
+          <p class="text-xs text-gray-400 mt-1.5">Con carga interna, RPE y rivales</p>
+        </div>
+
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-amber-500/10 rounded-bl-full"></div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Pico Volumen Semanal</span>
+            <i class="fa-solid fa-mountain-sun text-amber-400 text-lg"></i>
+          </div>
+          <p class="text-3xl font-extrabold text-white">28–32 <span class="text-base font-medium text-gray-400">KM</span></p>
+          <p class="text-xs text-amber-400 mt-1.5">Semana 4 (Carga Alta · 2,5–3,0 p)</p>
+        </div>
+
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-500/10 rounded-bl-full"></div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Aeróbico Acumulado</span>
+            <i class="fa-solid fa-person-running text-emerald-400 text-lg"></i>
+          </div>
+          <p class="text-3xl font-extrabold text-white">29.900 <span class="text-base font-medium text-gray-400">m</span></p>
+          <p class="text-xs text-gray-400 mt-1.5">+ Test Yo-Yo (Semana 2)</p>
+        </div>
+      </div>
+
+      <!-- CHARTS GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: Weekly Total Volume (KM) & Aerobic Volume (m) -->
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white">Evolución Volumen Semanal &amp; Aeróbico</h3>
+              <p class="text-xs text-gray-400">Volumen Total (KM promedio) vs. Volumen Aeróbico (m)</p>
+            </div>
+            <span class="text-xs px-2 py-1 rounded bg-depor-panel border border-depor-border text-gray-300">Sem 1–8</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="chartVolume"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Stacked Percentage Distribution -->
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-white">Distribución Porcentual Semanal</h3>
+              <p class="text-xs text-gray-400">Generales, Dirigidas, Especiales y Competitivas (%)</p>
+            </div>
+            <span class="text-xs px-2 py-1 rounded bg-depor-panel border border-depor-border text-gray-300">100%</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="chartDistribution"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISTRIBUTION SUMMARY TABLE -->
+      <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md">
+        <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-table text-depor-green"></i> Tabla Resumen de Cargas y Porcentajes por Semana
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-depor-panel text-gray-300 border-b border-depor-border">
+                <th class="p-3 font-semibold">Semana</th>
+                <th class="p-3 font-semibold">Fase</th>
+                <th class="p-3 font-semibold">Vol. KM</th>
+                <th class="p-3 font-semibold">Aeróbico (m)</th>
+                <th class="p-3 font-semibold text-gray-300">Generales</th>
+                <th class="p-3 font-semibold text-sky-400">Dirigidas</th>
+                <th class="p-3 font-semibold text-amber-400">Especiales</th>
+                <th class="p-3 font-semibold text-red-400">Competitivas</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body" class="divide-y divide-depor-border/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: PRETEMPORADA 2027 (8 SEMANAS)       -->
+    <!-- ========================================== -->
+    <section id="tab-pretemporada" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Pretemporada 2027 — Planificación Diaria</h2>
+          <p class="text-sm text-gray-400">Selecciona una semana para ver el detalle diario de tareas Físicas y Técnico-Tácticas.</p>
+        </div>
+        <!-- Week Selector Buttons -->
+        <div id="week-selector" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Selected Week Header Card -->
+      <div id="week-header-card" class="bg-gradient-to-r from-depor-panel via-depor-card to-depor-panel border border-depor-border rounded-2xl p-5 shadow-md"></div>
+
+      <!-- Selected Week Daily Matrix (Mon - Sun) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3" id="week-daily-grid"></div>
+
+      <!-- Reference Tables Section -->
+      <div class="pt-4 border-t border-depor-border space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-depor-red"></i> Tablas de Referencia — Pretemporada
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Circuito de Fuerza -->
+          <div class="bg-depor-card border border-depor-border rounded-2xl p-4">
+            <h4 class="text-sm font-bold text-amber-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-dumbbell"></i> Circuito de Fuerza &amp; Tiempos
+            </h4>
+            <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+              <div class="bg-depor-panel p-2.5 rounded-lg border border-depor-border">25 x 15" x 3 = <strong class="text-white">14 min</strong></div>
+              <div class="bg-depor-panel p-2.5 rounded-lg border border-depor-border">30 x 15" x 3 = <strong class="text-white">16 min</strong></div>
+              <div class="bg-depor-panel p-2.5 rounded-lg border border-depor-border">30 x 15" x 4 = <strong class="text-white">21 min</strong></div>
+              <div class="bg-depor-panel p-2.5 rounded-lg border border-depor-border">35 x 15" x 4 = <strong class="text-white">23,3 min</strong></div>
+            </div>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              <strong class="text-white">Ejercicios base:</strong> Sentadilla, Lagartijas, Peso Muerto Rumano, Tracción con barra, Estocadas, Bíceps + Press de Hombro, Elevación de cadera Bi.
+            </p>
+          </div>
+
+          <!-- Preventivo Isquios & Saltos -->
+          <div class="bg-depor-card border border-depor-border rounded-2xl p-4">
+            <h4 class="text-sm font-bold text-green-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-shield-heart"></i> Preventivo Isquios &amp; Saltos
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-depor-panel p-3 rounded-lg border border-depor-border space-y-1">
+                <p class="font-semibold text-white">Isométricos:</p>
+                <p class="text-gray-300">Bipodal: 90° / 120° / 145°</p>
+                <p class="text-gray-300">Unipodal: 90° / 120° / 145°</p>
+              </div>
+              <div class="bg-depor-panel p-3 rounded-lg border border-depor-border space-y-1">
+                <p class="font-semibold text-white">Dinámicos:</p>
+                <p class="text-gray-300">Caminatas solo ida 2x2 · 2x2-3x2-3x3</p>
+                <p class="text-gray-300">Nórdico: 2x2 · 3x2 · 3x3</p>
+                <p class="text-gray-300">Iso Catch: 2x2 · 3x2 · 3x3</p>
+              </div>
+            </div>
+            <div class="mt-2 bg-depor-panel p-2.5 rounded-lg border border-depor-border text-xs text-gray-300">
+              <strong class="text-white">Saltos:</strong> Sem 1: Aprender, tolerar, absorber (V:120-130) · Sem 2: Producir, reactivos bajos (V:150-160) · Sem 3: Potencia y elasticidad (V:110-120).
+            </div>
+          </div>
+
+          <!-- Intervalado -->
+          <div class="bg-depor-card border border-depor-border rounded-2xl p-4">
+            <h4 class="text-sm font-bold text-red-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-gauge-high"></i> Trabajo Aeróbico Intervalado (Tiempos / 100m)
+            </h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-depor-panel text-gray-300 border-b border-depor-border">
+                    <th class="p-2">% VAM</th>
+                    <th class="p-2 text-green-400">Verde (17,5–18)</th>
+                    <th class="p-2 text-yellow-400">Amarillo (16–17)</th>
+                    <th class="p-2 text-orange-400">Naranja (14,5–15,5)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-depor-border/60">
+                  <tr>
+                    <td class="p-2 font-semibold text-white">80% VAM</td>
+                    <td class="p-2">24,5" (1:38 / 400m)</td>
+                    <td class="p-2">25,5" (1:42 / 400m)</td>
+                    <td class="p-2">27,5" (1:50 / 400m)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold text-white">90% VAM</td>
+                    <td class="p-2">22,0" (1:06 / 300m)</td>
+                    <td class="p-2">23,5" (1:10 / 300m)</td>
+                    <td class="p-2">25,5" (1:16 / 300m)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold text-white">100% VAM</td>
+                    <td class="p-2">20,0" (40" / 200m)</td>
+                    <td class="p-2">21,5" (43" / 200m)</td>
+                    <td class="p-2">23,5" (47" / 200m)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Intermitente por Posiciones -->
+          <div class="bg-depor-card border border-depor-border rounded-2xl p-4">
+            <h4 class="text-sm font-bold text-sky-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-people-arrows"></i> Intermitente por Posiciones (115% VAM)
+            </h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-depor-panel text-gray-300 border-b border-depor-border">
+                    <th class="p-2">Posición</th>
+                    <th class="p-2">Relación</th>
+                    <th class="p-2">Metros</th>
+                    <th class="p-2">Vol. Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-depor-border/60">
+                  <tr>
+                    <td class="p-2 font-semibold text-white">Zagueros y Delanteros</td>
+                    <td class="p-2">10" x 10"</td>
+                    <td class="p-2">50 ± 10 m</td>
+                    <td class="p-2">1200 / 1600 / 2000 m</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold text-white">Mediocampistas</td>
+                    <td class="p-2">15" x 15"</td>
+                    <td class="p-2">75 ± 10 m</td>
+                    <td class="p-2">1200 / 1600 / 2000 m</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 font-semibold text-white">Laterales y Volantes</td>
+                    <td class="p-2">20" x 20"</td>
+                    <td class="p-2">100 ± 10 m</td>
+                    <td class="p-2">1200 / 1600 / 2000 m</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-gray-400 mt-2">Bloques: 2:30 min x 4, 5 o 6 bloques según semana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: EVALUACIONES & YO-YO TEST           -->
+    <!-- ========================================== -->
+    <section id="tab-evaluaciones" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Evaluaciones</h2>
+          <p class="text-sm text-gray-400">Clasificación de VAM según grupos del PDF y registro editable guardado en el navegador.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="badge-verde px-2.5 py-1 rounded-full">Verde: ≥17,5</span>
+          <span class="badge-amarillo px-2.5 py-1 rounded-full">Amarillo: 16–17</span>
+          <span class="badge-naranja px-2.5 py-1 rounded-full">Naranja: 14,5–15,5</span>
+          <span class="badge-rojo px-2.5 py-1 rounded-full">Rojo: &lt;14,5 / S/D</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Yo-Yo Test Table -->
+        <div class="lg:col-span-2 bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md">
+          <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-ranking-star text-amber-400"></i> Resultados Yo-Yo Test (Nivel / VAM)
+          </h3>
+          <div class="overflow-x-auto max-h-96">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="sticky top-0 bg-depor-panel text-gray-300 border-b border-depor-border">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">Nivel</th>
+                  <th class="p-2.5">VAM (km/h)</th>
+                  <th class="p-2.5">Grupo</th>
+                </tr>
+              </thead>
+              <tbody id="yoyo-table-body" class="divide-y divide-depor-border/50"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VAM Distribution Chart -->
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md flex flex-col">
+          <h3 class="text-base font-bold text-white mb-1">Distribución VAM por Grupo</h3>
+          <p class="text-xs text-gray-400 mb-4">Cantidad de jugadores evaluados</p>
+          <div class="relative flex-1 min-h-[240px]">
+            <canvas id="chartVam"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Annual Control (localStorage) -->
+      <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-depor-green"></i> Registro de Control Anual (Editable · localStorage)
+            </h3>
+            <p class="text-xs text-gray-400">Peso (Mar–Dic), Salto CMJ (Mar/May/Jul/Sep/Nov), Press Pecho, Dominadas, Hip Thrust y Sentadilla.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="addAnnualRow()" class="px-3 py-1.5 rounded-lg bg-depor-green hover:bg-green-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Agregar Jugador
+            </button>
+            <button onclick="saveAnnualData()" class="px-3 py-1.5 rounded-lg bg-depor-red hover:bg-red-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar
+            </button>
+          </div>
+        </div>
+
+        <div id="save-toast" class="hidden text-xs bg-green-950/80 border border-green-600 text-green-300 px-3 py-2 rounded-lg">
+          <i class="fa-solid fa-check-circle mr-1"></i> Datos guardados correctamente en el almacenamiento local.
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-depor-panel text-gray-300 border-b border-depor-border">
+                <th class="p-2 sticky left-0 bg-depor-panel z-10 min-w-[140px]">Jugador</th>
+                <th class="p-2">Peso Mar</th>
+                <th class="p-2">Peso Jun</th>
+                <th class="p-2">Peso Sep</th>
+                <th class="p-2">Peso Dic</th>
+                <th class="p-2">CMJ Mar</th>
+                <th class="p-2">CMJ Jul</th>
+                <th class="p-2">CMJ Nov</th>
+                <th class="p-2">Press Pecho</th>
+                <th class="p-2">Dominadas</th>
+                <th class="p-2">Hip Thrust</th>
+                <th class="p-2">Sentadilla</th>
+                <th class="p-2 text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="annual-table-body" class="divide-y divide-depor-border/50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: FUERZA, PREVENCIÓN & HIIT           -->
+    <!-- ========================================== -->
+    <section id="tab-fuerza" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Fuerza, Prevención y HIIT</h2>
+          <p class="text-sm text-gray-400">Sesiones completas extraídas de las páginas 7 y 8 del documento.</p>
+        </div>
+
+        <!-- Microcycle Type Filter -->
+        <div class="flex items-center gap-2 bg-depor-panel p-1.5 rounded-xl border border-depor-border">
+          <span class="text-xs text-gray-400 pl-2">Microciclo:</span>
+          <button onclick="setMicroFilter('adaptacion')" id="mf-adaptacion" class="mf-btn subtab-active px-2.5 py-1 rounded-lg text-xs font-semibold transition">Regen/Adapt.</button>
+          <button onclick="setMicroFilter('mantenimiento')" id="mf-mantenimiento" class="mf-btn text-gray-300 hover:text-white px-2.5 py-1 rounded-lg text-xs font-semibold transition">Mantenimiento</button>
+          <button onclick="setMicroFilter('adquisicion')" id="mf-adquisicion" class="mf-btn text-gray-300 hover:text-white px-2.5 py-1 rounded-lg text-xs font-semibold transition">Adquisición</button>
+        </div>
+      </div>
+
+      <!-- Inner Session Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchStrengthTab('preventivo')" id="st-preventivo" class="st-btn bg-depor-red text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">Circuito Preventivo</button>
+        <button onclick="switchStrengthTab('regenerativa')" id="st-regenerativa" class="st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fuerza Regen. (MD+1/+2)</button>
+        <button onclick="switchStrengthTab('tren_inferior')" id="st-tren_inferior" class="st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition">Tren Inferior (MD-4)</button>
+        <button onclick="switchStrengthTab('potencia')" id="st-potencia" class="st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition">Potencia (MD-2)</button>
+        <button onclick="switchStrengthTab('estructural_1')" id="st-estructural_1" class="st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fuerza Estructural 1</button>
+        <button onclick="switchStrengthTab('estructural_2')" id="st-estructural_2" class="st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fuerza Estructural 2</button>
+        <button onclick="switchStrengthTab('hiit')" id="st-hiit" class="st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition">Sesiones de HIIT</button>
+      </div>
+
+      <!-- Exercises Table -->
+      <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="strength-title" class="text-base font-bold text-white">Circuito Preventivo</h3>
+          <span id="strength-badge" class="text-xs px-2.5 py-1 rounded-full bg-green-950/60 border border-green-700/50 text-green-400 font-semibold">Regenerativo / Adaptación</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-depor-panel text-gray-300 border-b border-depor-border">
+                <th class="p-3 font-semibold">Ejercicio</th>
+                <th class="p-3 font-semibold">Descripción / Notas</th>
+                <th class="p-3 font-semibold text-center">Repeticiones / %</th>
+                <th class="p-3 font-semibold text-center">Series</th>
+              </tr>
+            </thead>
+            <tbody id="strength-table-body" class="divide-y divide-depor-border/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: MICROCICLOS & PLANTILLAS            -->
+    <!-- ========================================== -->
+    <section id="tab-microciclos" class="hidden space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Microciclos y Plantillas</h2>
+        <p class="text-sm text-gray-400">Plantillas semanales tipo e histórico de rivales y cargas limpiadas del documento.</p>
+      </div>
+
+      <!-- Data Quality Notice -->
+      <div class="bg-amber-950/40 border border-amber-700/50 rounded-xl p-4 flex items-start gap-3 text-xs text-amber-200">
+        <i class="fa-solid fa-triangle-exclamation text-amber-400 text-base mt-0.5 shrink-0"></i>
+        <div>
+          <p class="font-semibold text-amber-300 mb-0.5">Nota de Calidad y Limpieza de Datos</p>
+          <p>En la importación del PDF original (<code>3ERA DEPORTIVO - 2027.pdf</code>) se limpiaron automáticamente errores de planilla (<code>#DIV/0!</code> y <code>#VALUE!</code>) y se normalizaron valores centinela de días libres/sin registro (<code>0</code>, <code>1</code>, <code>4</code>).</p>
+        </div>
+      </div>
+
+      <!-- Two Microcycle Templates -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Template 1 -->
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md space-y-3">
+          <div class="flex items-center justify-between border-b border-depor-border pb-2.5">
+            <h3 class="text-base font-bold text-white">Microciclo 16/11 – 22/11</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-depor-red/20 text-red-400 border border-red-700/40 font-semibold">SPORTSCENTER</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>LUNES · 9:00</span><span class="text-green-400">4500–5000 m</span></div>
+              <p class="text-gray-300">Orientación Física: <strong>Introducción</strong></p>
+            </div>
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>MARTES · 8:00</span><span class="text-green-400">4500–5500 m</span></div>
+              <p class="text-gray-300">Orientación: <strong>Tensión</strong> · Obj. Tec/Tac: <strong>Transiciones</strong></p>
+            </div>
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>MIÉRCOLES · 8:00</span><span class="text-green-400">5500–6500 m</span></div>
+              <p class="text-gray-300">Orientación: <strong>Duración</strong> · Obj. Tec/Tac: <strong>Ofensivo</strong></p>
+            </div>
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>JUEVES · 8:00</span><span class="text-green-400">5500–6500 m</span></div>
+              <p class="text-gray-300">Orientación: <strong>Duración</strong> · Obj. Tec/Tac: <strong>Ofensivo</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template 2 -->
+        <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md space-y-3">
+          <div class="flex items-center justify-between border-b border-depor-border pb-2.5">
+            <h3 class="text-base font-bold text-white">Microciclo 4/1 – 10/1</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-depor-green/20 text-green-400 border border-green-700/40 font-semibold">SPORTSCENTER</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>LUNES · 9:00</span><span class="text-gray-400">Introducción</span></div>
+              <p class="text-gray-300">Tarea: Video Modelo de Juego</p>
+            </div>
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>MARTES · 8:00</span><span class="text-green-400">2500–3000 m</span></div>
+              <p class="text-gray-300">Introducción · Movilidad Guiada + Rueda de Pases</p>
+            </div>
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>MIÉRCOLES · 8:00</span><span class="text-green-400">5500–6500 m</span></div>
+              <p class="text-gray-300">Introducción / Ofensivo · Movilidad, Zona Media Inesp., Circuito de Fuerza, Rueda de Pases</p>
+            </div>
+            <div class="bg-depor-panel p-3 rounded-xl border border-depor-border">
+              <div class="flex justify-between font-bold text-white mb-1"><span>JUEVES · 8:00</span><span class="text-green-400">5500–6500 m</span></div>
+              <p class="text-gray-300">Introducción / Ofensivo · Movilidad Guiada, Rueda de Pases</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-depor-panel p-2.5 rounded-xl border border-depor-border">
+                <p class="font-bold text-white">VIERNES</p>
+                <p class="text-gray-400">Introducción · Circuito Fuerza</p>
+              </div>
+              <div class="bg-depor-panel p-2.5 rounded-xl border border-depor-border flex flex-col justify-center items-center">
+                <p class="font-bold text-gray-300">SÁBADO</p>
+                <span class="text-amber-400 font-semibold">LIBRE</span>
+              </div>
+              <div class="bg-depor-panel p-2.5 rounded-xl border border-depor-border flex flex-col justify-center items-center">
+                <p class="font-bold text-gray-300">DOMINGO</p>
+                <span class="text-amber-400 font-semibold">LIBRE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historical Opponents & Summary -->
+      <div class="bg-depor-card border border-depor-border rounded-2xl p-5 shadow-md">
+        <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-futbol text-depor-red"></i> Rivales Registrados en el Histórico (44 Microciclos)
+        </h3>
+        <div id="rivals-list" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+<section id="tab-asistencia" class="hidden rest space-y-3"><h2 class="text-xl font-bold text-white">Asistencia y RPE</h2><p class="text-xs text-amber-300">Datos copiados de la versión anterior; la carga de mensajes todavía no funciona.</p><p>miércoles, 30 de diciembre, turno mañana</p>
+<p>2026-12-30</p>
+<p>Presentes</p>
+<p>0 de 0</p>
+<p>Todos registrados</p>
+<p>Ausentes</p>
+<p>0</p>
+<p>Con motivo en la tabla</p>
+<p>RPE promedio</p>
+<p>—</p>
+<p>Respuestas: 0</p>
+<p>Carga promedio</p>
+<p>—</p>
+<p>Poné la duración de la sesión</p>
+<h3 id="jugadores-del-día">Jugadores del día</h3>
+<p>Duración de la sesión</p>
+<table>
+<thead>
+<tr class="header">
+<th>Todavía no hay jugadores. Pegá los mensajes o cargá los nombres del
+plantel.</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h3 id="cargar-mensajes">Cargar mensajes</h3>
+<h3 id="link-para-los-jugadores">Link para los jugadores</h3>
+<p><a
+href="https://claude.ai/artifact/XBMSXjXYmVy1bqJXHzfkiS">https://claude.ai/artifact/XBMSXjXYmVy1bqJXHzfkiS</a></p>
+<h3 id="plantel">Plantel</h3>
+<h3 id="semana-del-2812-al-0301">Semana del 28/12 al 03/01</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Jugador</th>
+<th>Lun 28</th>
+<th>Mar 29</th>
+<th>Mié 30</th>
+<th>Jue 31</th>
+<th>Vie 01</th>
+<th>Sáb 02</th>
+<th>Dom 03</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>El número es el RPE; si hubo doble turno, van los dos. T: llegó
+tarde. A: ausente.</p>
+</section>
+<section id="tab-micro" class="hidden rest space-y-3"><h2 class="text-xl font-bold text-white">Microciclo actual</h2><p class="text-xs text-amber-300"></p><p>Del 4/1 al 10/1 de 2027. Pretemporada, semana 1: introducción</p>
+<p>Escudo del club</p>
+<h3 id="microciclo---3ª-2027">Microciclo 2027</h3>
+<p>Mes: Enero</p>
+<table>
+<thead>
+<tr class="header">
+<th>Día</th>
+<th>Lunes <strong>4</strong></th>
+<th>Martes <strong>5</strong></th>
+<th>Miércoles <strong>6</strong></th>
+<th>Jueves <strong>7</strong></th>
+<th>Viernes <strong>8</strong></th>
+<th>Sábado <strong>9</strong></th>
+<th>Domingo <strong>10</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Objetivo téc./tác.</td>
+<td>Modelo de juego</td>
+<td>M. ofensivo</td>
+<td>M. ofensivo</td>
+<td>M. ofensivo</td>
+<td>M. ofensivo</td>
+<td>Libre</td>
+<td>Libre</td>
+</tr>
+<tr class="even">
+<td>Objetivo físico</td>
+<td>Introducción</td>
+<td>Introducción</td>
+<td>Introducción</td>
+<td>Introducción</td>
+<td>Introducción</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Hora, lugar y metros</td>
+<td>9:00 Sportscenter</td>
+<td>8:00 Sportscenter 2500 - 3000</td>
+<td>8:00 Sportscenter 5500 - 6500</td>
+<td>8:00 Sportscenter 5500 - 6500</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>PF</td>
+<td></td>
+<td>Movilidad</td>
+<td>Circuito de fuerza</td>
+<td>Movilidad</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Predisponente</td>
+<td></td>
+<td>RDP</td>
+<td>RDP</td>
+<td>RDP</td>
+<td>RDP</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Desarrollo</td>
+<td></td>
+<td>Conservación 3 equipos Cuenta toques</td>
+<td>Conservación 4 arcos en las puntas</td>
+<td>Conservación 2 zonas</td>
+<td>3 zonas</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Aplicación</td>
+<td>Mostramos modelo de juego y almuerzo</td>
+<td></td>
+<td>JDS con apoyo 3 equipos</td>
+<td>JDS 2 zonas</td>
+<td>3 zonas</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Plan de pretemporada</td>
+<td>Movilidad guiada Video modelo de juego</td>
+<td>3 KM Movilidad guiada Rueda de pases</td>
+<td>4 KM Circuito de fuerza general (30x15 / x3)</td>
+<td>5 KM</td>
+<td>5 KM Circuito de fuerza general (35x15 / x3)</td>
+<td>OFF</td>
+<td>OFF</td>
+</tr>
+<tr class="odd">
+<td>Asistencia</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="carga-de-la-semana">Carga de la semana</h3>
+<p>Todavía no hay tareas con minutos en esta semana.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Lunes 4/1</th>
+<th>Martes 5/1</th>
+<th>Miércoles 6/1</th>
+<th>Jueves 7/1</th>
+<th>Viernes 8/1</th>
+<th>Sábado 9/1</th>
+<th>Domingo 10/1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PF</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Predisponente</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Desarrollo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Aplicación</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>RPE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Metros</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Minutos</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Carga interna</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Nivel ponderado</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Carga</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>En cada tarea: nombre, minutos (izquierda) y nivel de especificidad
+(derecha). Carga = RPE x suma de (minutos x nivel). Carga interna = RPE
+x minutos.</p>
+</section>
+<section id="tab-meso" class="hidden rest space-y-3"><h2 class="text-xl font-bold text-white">Mesociclo</h2><p class="text-xs text-amber-300"></p><p>Toda la pretemporada en una tabla y la carga de cada microciclo
+registrado.</p>
+<h3 id="pretemporada-2027-8-semanas">Pretemporada 2027: 8 semanas</h3>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>4/1 al 10/1</th>
+<th>11/1 al 17/1</th>
+<th>18/1 al 24/1</th>
+<th>25/1 al 31/1</th>
+<th>1/2 al 7/2</th>
+<th>8/2 al 14/2</th>
+<th>15/2 al 21/2</th>
+<th>22/2 al 28/2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fase</td>
+<td><strong>Introducción</strong></td>
+<td><strong>Carga Media</strong></td>
+<td><strong>Carga Alta</strong></td>
+<td><strong>Carga Alta</strong></td>
+<td><strong>Carga Alta</strong></td>
+<td><strong>Optimización</strong></td>
+<td><strong>Tappering</strong></td>
+<td><strong>Competencia</strong></td>
+</tr>
+<tr class="even">
+<td>Carga (partidos)</td>
+<td>1 p</td>
+<td>1,5 - 2,0 p</td>
+<td>2,0 - 2,5 p</td>
+<td>2,5 - 3,0 p</td>
+<td>2,5 - 3,0 p</td>
+<td>2,0 - 2,5 p</td>
+<td>1,5 - 2,0 p</td>
+<td>1,5 p</td>
+</tr>
+<tr class="odd">
+<td>Volumen total</td>
+<td>17-20 KM</td>
+<td>22-26 KM (20-23)</td>
+<td>26-30 KM (20-23)</td>
+<td>28-32 KM (22-24)</td>
+<td>26-29 KM (20-25)</td>
+<td>24-26 KM (20-23)</td>
+<td>22-24 KM (20-22)</td>
+<td>20 KM</td>
+</tr>
+<tr class="even">
+<td>Aeróbico (m)</td>
+<td>0</td>
+<td>3200 + YOYO</td>
+<td>10.000</td>
+<td>7.700</td>
+<td>4.200</td>
+<td>2.800</td>
+<td>2.000</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Distribución</td>
+<td>Generales <strong>45%</strong> Dirigidas <strong>25%</strong>
+Especiales <strong>20%</strong> Competitivas <strong>10%</strong></td>
+<td>Generales <strong>40%</strong> Dirigidas <strong>20%</strong>
+Especiales <strong>20%</strong> Competitivas <strong>20%</strong></td>
+<td>Generales <strong>30%</strong> Dirigidas <strong>20%</strong>
+Especiales <strong>30%</strong> Competitivas <strong>20%</strong></td>
+<td>Generales <strong>20%</strong> Dirigidas <strong>20%</strong>
+Especiales <strong>30%</strong> Competitivas <strong>30%</strong></td>
+<td>Generales <strong>20%</strong> Dirigidas <strong>20%</strong>
+Especiales <strong>30%</strong> Competitivas <strong>30%</strong></td>
+<td>Generales <strong>10%</strong> Dirigidas <strong>20%</strong>
+Especiales <strong>25%</strong> Competitivas <strong>45%</strong></td>
+<td>Generales <strong>10%</strong> Dirigidas <strong>15%</strong>
+Especiales <strong>25%</strong> Competitivas <strong>50%</strong></td>
+<td>Generales <strong>5%</strong> Dirigidas <strong>25%</strong>
+Especiales <strong>20%</strong> Competitivas <strong>60%</strong></td>
+</tr>
+<tr class="even">
+<td>Lunes</td>
+<td>Movilidad guiada <strong>Video modelo de juego</strong></td>
+<td><strong>3 KM</strong> Movilidad guiada · Pruebas movilidad y estab.
+fisios</td>
+<td><strong>3 KM</strong> T.A. Intervalado (400 x 9) / Zona media inesp.
+· Fuerza Estructural (3x8)</td>
+<td><strong>3 KM</strong> T.A. Intervalado (300 x 9) / Zona media inesp.
+· Fuerza Estructural (4x8)</td>
+<td><strong>3 KM</strong> T.A. Intervalado (200 x 12) / Zona media
+inesp. · Fuerza Estructural (4x6)</td>
+<td><strong>3 KM</strong> Zona media inesp. · Fuerza Estructural
+(4x4)</td>
+<td><strong>3 KM</strong> Zona media inesp. · Fuerza Estructural
+(3x4)</td>
+<td><strong>V.T.S.</strong> LIBRE <strong>Comienzo
+Competencia</strong></td>
+</tr>
+<tr class="odd">
+<td>Martes</td>
+<td><strong>3 KM</strong> Movilidad guiada <strong>Rueda de
+pases</strong></td>
+<td><strong>4 KM</strong> Prueba CMJ y Fuerza Estructural · Circuito
+fuerza general (30x15 / x4)</td>
+<td><strong>4 KM</strong> Derivados Levantamiento Olímpico (3x4)</td>
+<td><strong>4 KM</strong> Derivados Levantamiento Olímpico (3x4)
+<strong>Posible Doble</strong></td>
+<td><strong>4 KM</strong> Derivados Levantamiento Olímpico (3x4)</td>
+<td><strong>4 KM</strong> Derivados Levantamiento Olímpico (3x4) / T.A.
+Intermitente (2:30 x 4)</td>
+<td><strong>4 KM</strong> Derivados Levantamiento Olímpico (3x4) / T.A.
+Intermitente (2:30 x 6)</td>
+<td><strong>V.T.S.</strong></td>
+</tr>
+<tr class="even">
+<td>Miércoles</td>
+<td><strong>4 KM</strong> Circuito de fuerza general (30x15 / x3)</td>
+<td><strong>4 KM</strong> Yo-Yo Test</td>
+<td><strong>5 KM</strong> T.A. Intervalado (400 x 10)</td>
+<td><strong>5 KM</strong> Preventivos Isquio y Aductor · T.A.
+Intervalado (300 x 10)</td>
+<td><strong>5 KM</strong> Preventivos Isquio y Aductor · Salidas 20mts
+3/4 x 4 · T.A. Intervalado (200 x 14)</td>
+<td><strong>5 KM</strong> Preventivos Isquio y Aductor · Iniciación
+Velocidad Lineal 20mts x 3</td>
+<td><strong>5 KM</strong> Preventivos Isquio y Aductor</td>
+<td><strong>V.T.S.</strong></td>
+</tr>
+<tr class="odd">
+<td>Jueves</td>
+<td><strong>5 KM</strong></td>
+<td><strong>5 KM</strong> Zona media inesp. · Circuito de fuerza general
+35x15" (x4)</td>
+<td><strong>4 KM</strong> Fuerza Estructural (3x8) <strong>Posible
+Doble</strong></td>
+<td><strong>4 KM</strong> Fuerza Estructural (4x8) <strong>Posible
+Doble</strong></td>
+<td><strong>4 KM</strong> Zona media inesp. · Fuerza Estructural (4x6)
+<strong>Posible Doble</strong></td>
+<td><strong>4 KM</strong> Fuerza Estructural (4x4) / T.A. Intermitente
+(2:30 x 5)</td>
+<td><strong>4 KM</strong> Zona media inesp. · Fuerza Estructural
+(3x4)</td>
+<td><strong>V.T.S.</strong> Velocidad lineal 20x2</td>
+</tr>
+<tr class="even">
+<td>Viernes</td>
+<td><strong>5 KM</strong> Circuito de fuerza general (35x15 / x3)</td>
+<td><strong>2 KM</strong> Movilidad guiada</td>
+<td><strong>2 KM</strong> Movilidad guiada</td>
+<td><strong>2 KM</strong> Movilidad guiada</td>
+<td><strong>2 KM</strong> Movilidad guiada</td>
+<td><strong>2 KM</strong> Movilidad guiada</td>
+<td><strong>2 KM</strong> Movilidad guiada</td>
+<td><strong>V.T.S.</strong> Movilidad guiada</td>
+</tr>
+<tr class="odd">
+<td>Sábado</td>
+<td><strong>OFF</strong></td>
+<td><strong>5 KM</strong> T.A. Intervalado (400 x 8)</td>
+<td><strong>5 KM</strong> T.A. Intervalado (300 x 8)</td>
+<td><strong>6 KM</strong> T.A. Intervalado (200 x 10)</td>
+<td><strong>6-7 KM</strong> Comienzo de Amistosos
+<strong>Amistoso</strong></td>
+<td><strong>7-8 KM</strong> Comienzo de Amistosos
+<strong>Amistoso</strong></td>
+<td><strong>7-8 KM</strong> Comienzo de Amistosos
+<strong>Amistoso</strong></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Domingo</td>
+<td><strong>OFF</strong></td>
+<td><strong>OFF</strong></td>
+<td><strong>OFF</strong></td>
+<td><strong>OFF</strong></td>
+<td><strong>OFF</strong></td>
+<td><strong>OFF</strong></td>
+<td><strong>Pre-Partido</strong></td>
+<td><strong>Pre-Partido</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tocá el nombre de una semana para abrir su microciclo.</p>
+<h3 id="carga-por-microciclo">Carga por microciclo</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Semana</th>
+<th>Rivales</th>
+<th>Lun</th>
+<th>Mar</th>
+<th>Mié</th>
+<th>Jue</th>
+<th>Vie</th>
+<th>Sáb</th>
+<th>Dom</th>
+<th>Minutos</th>
+<th>Metros</th>
+<th>Carga total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Meso 1</td>
+<td>Promedio de 4 microciclos</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>485</td>
+<td>33.373</td>
+<td>21.573</td>
+</tr>
+<tr class="even">
+<td>4/5 al 10/5</td>
+<td>JUVENTUD</td>
+<td>10.300</td>
+<td>225</td>
+<td>L</td>
+<td>1.782</td>
+<td>1.438</td>
+<td>2.527</td>
+<td>2.513</td>
+<td>447</td>
+<td>40.610</td>
+<td>18.785</td>
+</tr>
+<tr class="odd">
+<td>11/5 al 17/5</td>
+<td>RACING</td>
+<td>1.200</td>
+<td>10.300</td>
+<td>L</td>
+<td>70</td>
+<td>1.992</td>
+<td>2.503</td>
+<td>2.784</td>
+<td>428</td>
+<td>31.580</td>
+<td>18.849</td>
+</tr>
+<tr class="even">
+<td>18/5 al 24/5</td>
+<td>RIVER PLATE</td>
+<td>1.200</td>
+<td>10.300</td>
+<td>L</td>
+<td>2.115</td>
+<td>3.038</td>
+<td>4.017</td>
+<td>1.035</td>
+<td>546</td>
+<td>30.300</td>
+<td>21.705</td>
+</tr>
+<tr class="odd">
+<td>25/5 al 31/5</td>
+<td>PEÑAROL, LIVERPOOL</td>
+<td>10.300</td>
+<td>110</td>
+<td>580</td>
+<td>10.400</td>
+<td>L</td>
+<td>2.664</td>
+<td>2.898</td>
+<td>518</td>
+<td>31.000</td>
+<td>26.952</td>
+</tr>
+<tr class="even">
+<td>Meso 2</td>
+<td>Promedio de 4 microciclos</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>440</td>
+<td>27.975</td>
+<td>21.448</td>
+</tr>
+<tr class="odd">
+<td>1/6 al 7/6</td>
+<td>CERRO LARGO</td>
+<td>840</td>
+<td>10.300</td>
+<td>L</td>
+<td>2.436</td>
+<td>2.716</td>
+<td>3.563</td>
+<td>3.084</td>
+<td>499</td>
+<td>32.900</td>
+<td>22.939</td>
+</tr>
+<tr class="even">
+<td>8/6 al 14/6</td>
+<td>CENTRAL ESPAÑOL</td>
+<td>420</td>
+<td>10.300</td>
+<td>L</td>
+<td>2.210</td>
+<td>4.543</td>
+<td>2.490</td>
+<td>710</td>
+<td>490</td>
+<td>28.900</td>
+<td>20.673</td>
+</tr>
+<tr class="odd">
+<td>15/6 al 21/6</td>
+<td>ALBION</td>
+<td>10.300</td>
+<td>L</td>
+<td>2.214</td>
+<td>3.077</td>
+<td>L</td>
+<td>2.544</td>
+<td>769</td>
+<td>396</td>
+<td>26.400</td>
+<td>18.903</td>
+</tr>
+<tr class="even">
+<td>22/6 al 28/6</td>
+<td>DEFENSOR, NACIONAL</td>
+<td>10.300</td>
+<td>L</td>
+<td>1.086</td>
+<td>9.800</td>
+<td>L</td>
+<td>L</td>
+<td>2.093</td>
+<td>376</td>
+<td>23.700</td>
+<td>23.279</td>
+</tr>
+<tr class="odd">
+<td>Meso 3</td>
+<td>Promedio de 4 microciclos</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>278</td>
+<td>16.925</td>
+<td>10.411</td>
+</tr>
+<tr class="even">
+<td>29/6 al 5/7</td>
+<td>BOSTON RIVER</td>
+<td>10.100</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>117</td>
+<td>10.000</td>
+<td>10.100</td>
+</tr>
+<tr class="odd">
+<td>6/7 al 12/7</td>
+<td>—</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>2.646</td>
+<td>2.639</td>
+<td>154</td>
+<td>10.000</td>
+<td>5.285</td>
+</tr>
+<tr class="even">
+<td>13/7 al 19/7</td>
+<td>—</td>
+<td>2.751</td>
+<td>L</td>
+<td>2.004</td>
+<td>428</td>
+<td>3.525</td>
+<td>2.568</td>
+<td>1.332</td>
+<td>393</td>
+<td>28.900</td>
+<td>12.608</td>
+</tr>
+<tr class="odd">
+<td>20/7 al 26/7</td>
+<td>—</td>
+<td>1.943</td>
+<td>3.416</td>
+<td>920</td>
+<td>3.700</td>
+<td>L</td>
+<td>2.472</td>
+<td>1.200</td>
+<td>448</td>
+<td>18.800</td>
+<td>13.651</td>
+</tr>
+<tr class="even">
+<td>Meso 4</td>
+<td>Promedio de 4 microciclos</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>466</td>
+<td>17.025</td>
+<td>19.012</td>
+</tr>
+<tr class="odd">
+<td>27/7 al 2/8</td>
+<td>PROGRESO</td>
+<td>990</td>
+<td>L</td>
+<td>2.100</td>
+<td>2.569</td>
+<td>3.920</td>
+<td>—</td>
+<td>660</td>
+<td>382</td>
+<td>18.100</td>
+<td>10.239</td>
+</tr>
+<tr class="even">
+<td>3/8 al 9/8</td>
+<td>CITY TORQUE</td>
+<td>10.100</td>
+<td>L</td>
+<td>2.148</td>
+<td>2.611</td>
+<td>3.430</td>
+<td>2.352</td>
+<td>1.170</td>
+<td>474</td>
+<td>28.200</td>
+<td>21.811</td>
+</tr>
+<tr class="odd">
+<td>10/8 al 16/8</td>
+<td>COLON</td>
+<td>9.900</td>
+<td>L</td>
+<td>1.960</td>
+<td>2.688</td>
+<td>2.880</td>
+<td>2.050</td>
+<td>L</td>
+<td>441</td>
+<td>19.600</td>
+<td>19.478</td>
+</tr>
+<tr class="even">
+<td>17/8 al 23/8</td>
+<td>LA LUZ, ORIENTAL</td>
+<td>9.900</td>
+<td>190</td>
+<td>1.520</td>
+<td>9.900</td>
+<td>190</td>
+<td>1.740</td>
+<td>1.080</td>
+<td>565</td>
+<td>2.200</td>
+<td>24.520</td>
+</tr>
+<tr class="odd">
+<td>Meso 5</td>
+<td>Promedio de 4 microciclos</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>419</td>
+<td>24.575</td>
+<td>19.125</td>
+</tr>
+<tr class="even">
+<td>24/8 al 30/8</td>
+<td>WANDERERS</td>
+<td>9.900</td>
+<td>L</td>
+<td>2.148</td>
+<td>1.728</td>
+<td>3.444</td>
+<td>784</td>
+<td>1.050</td>
+<td>439</td>
+<td>21.700</td>
+<td>19.054</td>
+</tr>
+<tr class="odd">
+<td>31/8 al 6/9</td>
+<td>LIVERPOOL</td>
+<td>9.800</td>
+<td>L</td>
+<td>1.790</td>
+<td>L</td>
+<td>2.828</td>
+<td>2.712</td>
+<td>1.505</td>
+<td>395</td>
+<td>22.200</td>
+<td>18.635</td>
+</tr>
+<tr class="even">
+<td>7/9 al 13/9</td>
+<td>JUVENTUD</td>
+<td>9.900</td>
+<td>L</td>
+<td>2.418</td>
+<td>L</td>
+<td>3.444</td>
+<td>2.712</td>
+<td>1.075</td>
+<td>416</td>
+<td>27.800</td>
+<td>19.549</td>
+</tr>
+<tr class="odd">
+<td>14/9 al 20/9</td>
+<td>RACING</td>
+<td>9.900</td>
+<td>L</td>
+<td>2.418</td>
+<td>2.622</td>
+<td>3.248</td>
+<td>L</td>
+<td>1.075</td>
+<td>425</td>
+<td>26.600</td>
+<td>19.263</td>
+</tr>
+<tr class="even">
+<td>Meso 6</td>
+<td>Promedio de 1 microciclo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>401</td>
+<td>26.900</td>
+<td>18.281</td>
+</tr>
+<tr class="odd">
+<td>21/9 al 27/9</td>
+<td>RIVER PLATE</td>
+<td>9.900</td>
+<td>L</td>
+<td>L</td>
+<td>2.020</td>
+<td>2.790</td>
+<td>2.496</td>
+<td>1.075</td>
+<td>401</td>
+<td>26.900</td>
+<td>18.281</td>
+</tr>
+</tbody>
+</table>
+<p>Los microciclos se agrupan de a 4 para formar cada mesociclo. Cuanto
+más rojo, mayor la carga del día. L: libre.</p>
+</section>
+<section id="tab-calc" class="hidden rest space-y-3"><h2 class="text-xl font-bold text-white">Calculadora</h2><p class="text-xs text-amber-300">Valores fijos de la versión anterior: se pueden sumar tareas, pero no recalcular.</p><p id="totales" class="text-sm font-bold text-green-400">Marcá tareas para sumar.</p><p>Cambiá jugadores, espacio o tiempo y se recalcula la carga externa
+estimada por jugador.</p>
+<p>Tiempo de la sesión</p>
+<p>0 min</p>
+<p>Distancia total de la sesión</p>
+<p>0 m</p>
+<p>Sprint de la sesión</p>
+<p>0 m</p>
+<p>Aceleraciones de la sesión</p>
+<p>0</p>
+<p>Desaceleraciones de la sesión</p>
+<p>0</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tarea</th>
+<th>Sumar</th>
+<th>Atac.</th>
+<th>Def.</th>
+<th>Largo</th>
+<th>Ancho</th>
+<th>Series</th>
+<th>Min</th>
+<th>m² por jugador</th>
+<th>Tipo de trabajo</th>
+<th>Tiempo (min)</th>
+<th>Distancia total (m)</th>
+<th>Alta potencia (m, &gt;20 W/kg)</th>
+<th>Sprint (m, &gt;21 km/h)</th>
+<th>Sprints</th>
+<th>Aceleración (m, &gt;2 m/s²)</th>
+<th>Aceleraciones (&gt;3 m/s²)</th>
+<th>Desaceleración (m, &gt;2 m/s²)</th>
+<th>Desaceleraciones (&gt;3 m/s²)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Partido Competitivo</td>
+<td><input type="checkbox" class="sumar" aria-label="Sumar tarea"></td>
+<td>11</td>
+<td>11</td>
+<td>100</td>
+<td>65</td>
+<td>2</td>
+<td>45</td>
+<td>295</td>
+<td>—</td>
+<td>90</td>
+<td>9.399</td>
+<td>2232,4</td>
+<td>402,7</td>
+<td>22,5</td>
+<td>619,7</td>
+<td>87,8</td>
+<td>554,7</td>
+<td>44,7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4vs4 + 2</td>
+<td><input type="checkbox" class="sumar" aria-label="Sumar tarea"></td>
+<td>4</td>
+<td>2</td>
+<td>7</td>
+<td>7</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>Fuerza 2</td>
+<td>24</td>
+<td>849</td>
+<td>0,0</td>
+<td>0,0</td>
+<td>0,0</td>
+<td>51,5</td>
+<td>5,2</td>
+<td>48,3</td>
+<td>2,9</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Juego de Posesión + Transición</td>
+<td><input type="checkbox" class="sumar" aria-label="Sumar tarea"></td>
+<td>10</td>
+<td>8</td>
+<td>30</td>
+<td>40</td>
+<td>6</td>
+<td>4</td>
+<td>67</td>
+<td>Act./Rec. 3</td>
+<td>24</td>
+<td>1.819</td>
+<td>343,7</td>
+<td>8,5</td>
+<td>0,5</td>
+<td>118,1</td>
+<td>15,8</td>
+<td>106,6</td>
+<td>8,2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Rondo 6vs3</td>
+<td><input type="checkbox" class="sumar" aria-label="Sumar tarea"></td>
+<td>6</td>
+<td>3</td>
+<td>15</td>
+<td>15</td>
+<td>4</td>
+<td>2</td>
+<td>25</td>
+<td>Act./Rec. 2</td>
+<td>8</td>
+<td>455</td>
+<td>59,3</td>
+<td>0,0</td>
+<td>0,0</td>
+<td>29,0</td>
+<td>3,6</td>
+<td>26,4</td>
+<td>1,9</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Posesión</td>
+<td><input type="checkbox" class="sumar" aria-label="Sumar tarea"></td>
+<td>6</td>
+<td>5</td>
+<td>25</td>
+<td>15</td>
+<td>6</td>
+<td>2</td>
+<td>34</td>
+<td>Act./Rec. 2</td>
+<td>12</td>
+<td>755</td>
+<td>115,2</td>
+<td>0,0</td>
+<td>0,0</td>
+<td>48,4</td>
+<td>6,2</td>
+<td>44,0</td>
+<td>3,3</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>7vs7 + 2</td>
+<td><input type="checkbox" class="sumar" aria-label="Sumar tarea"></td>
+<td>7</td>
+<td>8</td>
+<td>40</td>
+<td>40</td>
+<td>4</td>
+<td>6</td>
+<td>107</td>
+<td>Velocidad 2</td>
+<td>24</td>
+<td>2.036</td>
+<td>423,1</td>
+<td>25,8</td>
+<td>1,5</td>
+<td>133,0</td>
+<td>18,2</td>
+<td>119,6</td>
+<td>9,4</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Son las fórmulas de tu planilla. Marcá "Sumar" para armar una sesión.
+En espacios muy chicos la fórmula puede dar negativo: se muestra 0.</p>
+</section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-depor-panel border-t border-depor-border py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
+      <p><strong class="text-white equipo">Deportivo Maldonado — Tercera División</strong> · Planificación 2027</p>
+      <p>Fuente: 3ERA DEPORTIVO - 2027.pdf</p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT DATA & LOGIC                    -->
+  <!-- ========================================== -->
+  <script>
+    // ---------- 1. DATASET ----------
+    const pretemporadaData = [
+      {
+        week: 1, label: 'Semana 1', phase: 'Introducción', p: '1 p', volKm: '17-20 KM', volAvg: 18.5, aerobic: '0', aerobicNum: 0,
+        dist: { gen: 45, dir: 25, esp: 20, comp: 10 },
+        days: [
+          { day: 'Lunes 4', km: '3 KM', phys: 'Movilidad guiada', tech: 'Video modelo de juego' },
+          { day: 'Martes 5', km: '3 KM', phys: 'Movilidad guiada', tech: 'Rueda de pases' },
+          { day: 'Miércoles 6', km: '4 KM', phys: 'Circuito de fuerza general (30x15 / x3)', tech: '—' },
+          { day: 'Jueves 7', km: '5 KM', phys: 'Zona media inesp. · Circuito de fuerza general 35x15" (x4)', tech: '—' },
+          { day: 'Viernes 8', km: '5 KM', phys: 'Circuito de fuerza general (35x15 / x3)', tech: '—' },
+          { day: 'Sábado', km: '—', phys: '—', tech: 'OFF' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'OFF' },
+        ]
+      },
+      {
+        week: 2, label: 'Semana 2', phase: 'Carga Media', p: '1,5 - 2,0 p', volKm: '22-26 KM (20-23)', volAvg: 24, aerobic: '3200 + YOYO', aerobicNum: 3200,
+        dist: { gen: 40, dir: 20, esp: 20, comp: 20 },
+        days: [
+          { day: 'Lunes 11', km: '3 KM', phys: 'Movilidad guiada · Pruebas movilidad y estab. fisios', tech: '—' },
+          { day: 'Martes 12', km: '4 KM', phys: 'Prueba CMJ y Fuerza Estructural · Circuito fuerza general (30x15 / x4)', tech: '—' },
+          { day: 'Miércoles 13', km: '4 KM', phys: 'Yo-Yo Test', tech: '—' },
+          { day: 'Jueves 14', km: '5 KM', phys: 'Zona media inesp. · Fuerza Estructural (3x8)', tech: 'Posible Doble' },
+          { day: 'Viernes 15', km: '2 KM', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado 16', km: '5 KM', phys: 'T.A. Intervalado (400 x 8)', tech: '—' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'OFF' },
+        ]
+      },
+      {
+        week: 3, label: 'Semana 3', phase: 'Carga Alta', p: '2,0 - 2,5 p', volKm: '26-30 KM (20-23)', volAvg: 28, aerobic: '10.000', aerobicNum: 10000,
+        dist: { gen: 30, dir: 20, esp: 30, comp: 20 },
+        days: [
+          { day: 'Lunes 18', km: '3 KM', phys: 'T.A. Intervalado (400 x 9) / Zona media inesp. · Fuerza Estructural (3x8)', tech: '—' },
+          { day: 'Martes 19', km: '4 KM', phys: 'Derivados Levantamiento Olímpico (3x4)', tech: '—' },
+          { day: 'Miércoles 20', km: '5 KM', phys: 'T.A. Intervalado (400 x 10)', tech: '—' },
+          { day: 'Jueves 21', km: '4 KM', phys: 'Fuerza Estructural (3x8)', tech: 'Posible Doble' },
+          { day: 'Viernes 22', km: '2 KM', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado 23', km: '5 KM', phys: 'T.A. Intervalado (300 x 8)', tech: '—' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'OFF' },
+        ]
+      },
+      {
+        week: 4, label: 'Semana 4', phase: 'Carga Alta', p: '2,5 - 3,0 p', volKm: '28-32 KM (22-24)', volAvg: 30, aerobic: '7.700', aerobicNum: 7700,
+        dist: { gen: 20, dir: 20, esp: 30, comp: 30 },
+        days: [
+          { day: 'Lunes 25', km: '3 KM', phys: 'T.A. Intervalado (300 x 9) / Zona media inesp. · Fuerza Estructural (4x8)', tech: '—' },
+          { day: 'Martes 26', km: '4 KM', phys: 'Derivados Levantamiento Olímpico (3x4)', tech: 'Posible Doble' },
+          { day: 'Miércoles 27', km: '5 KM', phys: 'Preventivos Isquio y Aductor · T.A. Intervalado (300 x 10)', tech: '—' },
+          { day: 'Jueves 28', km: '4 KM', phys: 'Fuerza Estructural (4x8)', tech: 'Posible Doble' },
+          { day: 'Viernes 29', km: '2 KM', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado 30', km: '6 KM', phys: 'T.A. Intervalado (200 x 10)', tech: '—' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'OFF' },
+        ]
+      },
+      {
+        week: 5, label: 'Semana 5', phase: 'Carga Alta', p: '2,5 - 3,0 p', volKm: '26-29 KM (20-25)', volAvg: 27.5, aerobic: '4.200', aerobicNum: 4200,
+        dist: { gen: 20, dir: 20, esp: 30, comp: 30 },
+        days: [
+          { day: 'Lunes 1', km: '3 KM', phys: 'T.A. Intervalado (200 x 12) / Zona media inesp. · Fuerza Estructural (4x6)', tech: '—' },
+          { day: 'Martes 2', km: '4 KM', phys: 'Derivados Levantamiento Olímpico (3x4)', tech: '—' },
+          { day: 'Miércoles 3', km: '5 KM', phys: 'Preventivos Isquio y Aductor · Salidas 20mts 3/4 x 4 · T.A. Intervalado (200 x 14)', tech: '—' },
+          { day: 'Jueves 4', km: '4 KM', phys: 'Zona media inesp. · Fuerza Estructural (4x6)', tech: 'Posible Doble' },
+          { day: 'Viernes 5', km: '2 KM', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado 6', km: '6-7 KM', phys: 'Comienzo de Amistosos', tech: 'Amistoso' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'OFF' },
+        ]
+      },
+      {
+        week: 6, label: 'Semana 6', phase: 'Optimización', p: '2,0 - 2,5 p', volKm: '24-26 KM (20-23)', volAvg: 25, aerobic: '2.800', aerobicNum: 2800,
+        dist: { gen: 10, dir: 20, esp: 25, comp: 45 },
+        days: [
+          { day: 'Lunes', km: '3 KM', phys: 'Zona media inesp. · Fuerza Estructural (4x4)', tech: '—' },
+          { day: 'Martes', km: '4 KM', phys: 'Derivados Levantamiento Olímpico (3x4) / T.A. Intermitente (2:30 x 4)', tech: '—' },
+          { day: 'Miércoles', km: '5 KM', phys: 'Preventivos Isquio y Aductor · Iniciación Velocidad Lineal 20mts x 3', tech: '—' },
+          { day: 'Jueves', km: '4 KM', phys: 'Fuerza Estructural (4x4) / T.A. Intermitente (2:30 x 5)', tech: '—' },
+          { day: 'Viernes', km: '2 KM', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado', km: '7-8 KM', phys: 'Comienzo de Amistosos', tech: 'Amistoso' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'OFF' },
+        ]
+      },
+      {
+        week: 7, label: 'Semana 7', phase: 'Tappering', p: '1,5 - 2,0 p', volKm: '22-24 KM (20-22)', volAvg: 23, aerobic: '2.000', aerobicNum: 2000,
+        dist: { gen: 10, dir: 15, esp: 25, comp: 50 },
+        days: [
+          { day: 'Lunes', km: '3 KM', phys: 'Zona media inesp. · Fuerza Estructural (3x4)', tech: '—' },
+          { day: 'Martes', km: '4 KM', phys: 'Derivados Levantamiento Olímpico (3x4) / T.A. Intermitente (2:30 x 6)', tech: '—' },
+          { day: 'Miércoles', km: '5 KM', phys: 'Preventivos Isquio y Aductor', tech: '—' },
+          { day: 'Jueves', km: '4 KM', phys: 'Zona media inesp. · Fuerza Estructural (3x4) · Velocidad Lineal 20x2', tech: '—' },
+          { day: 'Viernes', km: '2 KM', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado', km: '7-8 KM', phys: 'Comienzo de Amistosos', tech: 'Amistoso' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'Pre-Partido' },
+        ]
+      },
+      {
+        week: 8, label: 'Semana 8', phase: 'Competencia', p: '1,5 p', volKm: '20 KM', volAvg: 20, aerobic: '—', aerobicNum: 0,
+        dist: { gen: 5, dir: 25, esp: 20, comp: 60 },
+        days: [
+          { day: 'Lunes', km: '—', phys: 'LIBRE', tech: 'Comienzo Competencia' },
+          { day: 'Martes', km: 'V.T.S.', phys: 'Según programación semanal', tech: '—' },
+          { day: 'Miércoles', km: 'V.T.S.', phys: 'Según programación semanal', tech: '—' },
+          { day: 'Jueves', km: 'V.T.S.', phys: 'Según programación semanal', tech: '—' },
+          { day: 'Viernes', km: 'V.T.S.', phys: 'Movilidad guiada', tech: '—' },
+          { day: 'Sábado', km: '—', phys: 'Ajuste pre-competitivo', tech: '—' },
+          { day: 'Domingo', km: '—', phys: '—', tech: 'Pre-Partido' },
+        ]
+      }
+    ];
+
+    const yoyoRecords = [
+      { nivel: 18.7, vam: 16.5 }, { nivel: 20.8, vam: 17.5 }, { nivel: 20.1, vam: 17.5 },
+      { nivel: 18.1, vam: 16.5 }, { nivel: 19.1, vam: 17.0 }, { nivel: 21.5, vam: 18.0 },
+      { nivel: 19.6, vam: 17.0 }, { nivel: 20.2, vam: 17.5 }, { nivel: 16.7, vam: 15.5 },
+      { nivel: 14.5, vam: 14.5 }, { nivel: 17.1, vam: 16.0 }, { nivel: 20.4, vam: 17.5 },
+      { nivel: 18.3, vam: 16.5 }, { nivel: 17.7, vam: 16.0 }, { nivel: 18.5, vam: 16.5 },
+      { nivel: 19.3, vam: 17.0 }, { nivel: 17.8, vam: 16.0 }, { nivel: 19.6, vam: 17.0 },
+      { nivel: 20.7, vam: 17.5 }, { nivel: 21.5, vam: 18.0 }, { nivel: 20.3, vam: 17.5 },
+      { nivel: 19.1, vam: 17.0 }, { nivel: null, vam: 15.5 }
+    ];
+
+    const strengthData = {
+      preventivo: {
+        title: 'Circuito Preventivo',
+        exercises: [
+          { name: 'Aductor con Goma', desc: '—', adaptacion: '6', mantenimiento: '8', adquisicion: '10', series: '2' },
+          { name: 'Abs con ISO Aductor', desc: '—', adaptacion: '15', mantenimiento: '20', adquisicion: '25', series: '2' },
+          { name: 'ISOS Puente Bi 90°', desc: 'Activación con glúteo medio y zona media', adaptacion: '10"', mantenimiento: '12"', adquisicion: '15"', series: '2' },
+          { name: 'ISOS Puente Bi 120°', desc: '—', adaptacion: '8"', mantenimiento: '10"', adquisicion: '12"', series: '2' },
+          { name: 'ISOS Puente Bi 145°', desc: '—', adaptacion: '6"', mantenimiento: '8"', adquisicion: '10"', series: '2' },
+          { name: 'ISOS Puente Uni 90°', desc: '—', adaptacion: '8"', mantenimiento: '10"', adquisicion: '12"', series: '2' },
+          { name: 'ISOS Puente Uni 120°', desc: '—', adaptacion: '6"', mantenimiento: '8"', adquisicion: '10"', series: '2' },
+          { name: 'Caminatas Puente', desc: '—', adaptacion: '2', mantenimiento: '3', adquisicion: '4', series: '2' },
+          { name: 'Curl Nordic', desc: '—', adaptacion: '2', mantenimiento: '3', adquisicion: '4', series: '2' },
+          { name: 'Soleo Dinámico', desc: 'En estocada', adaptacion: '6', mantenimiento: '8', adquisicion: '10', series: '2' },
+          { name: 'Estab. Rodilla (Bosu)', desc: 'Tracción o variantes', adaptacion: '6', mantenimiento: '8', adquisicion: '10', series: '2' },
+          { name: 'Estab. Rodilla Dinámica (Uni)', desc: 'Caídas', adaptacion: '2/2', mantenimiento: '3/3', adquisicion: '4/4', series: '2' },
+        ]
+      },
+      regenerativa: {
+        title: 'Sesión de Fuerza Regenerativa (MD +1 / +2)',
+        exercises: [
+          { name: 'Press de Pecho', desc: '—', adaptacion: '8 (70%)', mantenimiento: '6 (80%)', adquisicion: '4 (90%)', series: '3' },
+          { name: 'Dominadas / Tracción con Barra', desc: '—', adaptacion: 'Max/10 (65%)', mantenimiento: 'Max/8 (75%)', adquisicion: 'Max/6 (85%)', series: '3' },
+          { name: 'Puente ISO BI + Press Pecho Manc.', desc: '—', adaptacion: '10', mantenimiento: '12', adquisicion: '15', series: '3' },
+          { name: 'Soleo ISO + Pallof o Variantes', desc: '—', adaptacion: '6', mantenimiento: '8', adquisicion: '10', series: '3' },
+          { name: 'Copenhague ISO + Tracción', desc: '—', adaptacion: '6–10"', mantenimiento: '8', adquisicion: '10', series: '3' },
+          { name: 'Estocada ISO + Press de Hombro', desc: '—', adaptacion: '8', mantenimiento: '10', adquisicion: '12', series: '3' },
+        ]
+      },
+      tren_inferior: {
+        title: 'Sesión de Fuerza — Tren Inferior (MD-4)',
+        exercises: [
+          { name: 'Sentadilla', desc: '—', adaptacion: '8 (70%)', mantenimiento: '6 (80%)', adquisicion: '4 (90%)', series: '3' },
+          { name: 'Hip - Thrust', desc: '—', adaptacion: '8 (70%)', mantenimiento: '6 (80%)', adquisicion: '4 (90%)', series: '3' },
+          { name: 'Subidas al banco', desc: '—', adaptacion: '4/4', mantenimiento: '6/6', adquisicion: '8/8', series: '3' },
+          { name: 'Peso Muerto Unipodal', desc: '—', adaptacion: '4/4', mantenimiento: '6/6', adquisicion: '8/8', series: '3' },
+          { name: 'CMJ', desc: '—', adaptacion: '2', mantenimiento: '3', adquisicion: '4', series: '3' },
+          { name: 'Jump Horizontal', desc: '—', adaptacion: '2', mantenimiento: '3', adquisicion: '4', series: '3' },
+          { name: 'Saltos al Banco Unipodal', desc: '—', adaptacion: '2/2', mantenimiento: '3/3', adquisicion: '4/4', series: '3' },
+          { name: 'Patadas al cielo Unipodal', desc: '—', adaptacion: '2/2', mantenimiento: '3/3', adquisicion: '4/4', series: '3' },
+        ]
+      },
+      potencia: {
+        title: 'Sesión de Potencia (MD-2)',
+        exercises: [
+          { name: '2do Tiempo', desc: '—', adaptacion: '4 (75%)', mantenimiento: '3 (85%)', adquisicion: '2 (95%)', series: '2 / 2 / 3' },
+          { name: 'Cargada Colgada', desc: '—', adaptacion: '4 (75%)', mantenimiento: '3 (85%)', adquisicion: '2 (95%)', series: '2 / 2 / 3' },
+          { name: '2do Tiempo Split', desc: 'Progresión', adaptacion: '4 (75%)', mantenimiento: '3 (85%)', adquisicion: '2 (95%)', series: '2 / 2 / 3' },
+          { name: 'Cargada desde piso', desc: 'Progresión', adaptacion: '4 (75%)', mantenimiento: '3 (85%)', adquisicion: '2 (95%)', series: '2 / 2 / 3' },
+        ]
+      },
+      estructural_1: {
+        title: 'Fuerza Estructural — Sesión 1',
+        exercises: [
+          { name: 'Sentadilla Back', desc: '—', adaptacion: '8 (70%)', mantenimiento: '6 (80%)', adquisicion: '4 (90%)', series: '3' },
+          { name: 'Lagartijas con Peso', desc: '—', adaptacion: '15', mantenimiento: '12', adquisicion: '10', series: '3' },
+          { name: 'Subidas al banco', desc: '—', adaptacion: '6/6', mantenimiento: '5/5', adquisicion: '4/4', series: '3' },
+          { name: 'Press de Hombro', desc: '—', adaptacion: '10', mantenimiento: '8', adquisicion: '6', series: '3' },
+          { name: 'Peso Muerto Unipodal', desc: '—', adaptacion: '6/6', mantenimiento: '5/5', adquisicion: '4/4', series: '3' },
+          { name: 'Dominadas lastradas', desc: '—', adaptacion: '8', mantenimiento: '6', adquisicion: '4', series: '3' },
+          { name: 'Fondos de Tríceps', desc: '—', adaptacion: '12', mantenimiento: '10', adquisicion: '8', series: '3' },
+          { name: 'Hip Thrust', desc: '—', adaptacion: '8', mantenimiento: '6', adquisicion: '4', series: '3' },
+        ]
+      },
+      estructural_2: {
+        title: 'Fuerza Estructural — Sesión 2',
+        exercises: [
+          { name: 'Vuelos Lateral y Frontal', desc: '—', adaptacion: '12', mantenimiento: '10', adquisicion: '8', series: '3' },
+          { name: 'Front Squat', desc: '—', adaptacion: '8', mantenimiento: '6', adquisicion: '4', series: '3' },
+          { name: 'Peso Muerto Rumano Bi', desc: '—', adaptacion: '8', mantenimiento: '6', adquisicion: '4', series: '3' },
+          { name: 'Bíceps con mancuerna', desc: '—', adaptacion: '12', mantenimiento: '10', adquisicion: '8', series: '3' },
+          { name: 'Press de Pecho', desc: '—', adaptacion: '8', mantenimiento: '6', adquisicion: '4', series: '3' },
+          { name: 'Hexagonal Partido', desc: '—', adaptacion: '6/6', mantenimiento: '5/5', adquisicion: '4/4', series: '3' },
+          { name: 'Tracción con barra', desc: '—', adaptacion: '8', mantenimiento: '7', adquisicion: '6', series: '3' },
+          { name: 'Hip - Thrust Partido', desc: '—', adaptacion: '6/6', mantenimiento: '5/5', adquisicion: '4/4', series: '3' },
+        ]
+      },
+      hiit: {
+        title: 'Sesiones de HIIT (Tren Superior + ISOS / Tren Inferior)',
+        exercises: [
+          { name: 'Sentadilla ISO + Vuelo Frontal', desc: 'HIIT metabólico', adaptacion: '8', mantenimiento: '10', adquisicion: '12', series: '3' },
+          { name: 'Hip - Thrust + Press Pecho', desc: 'HIIT metabólico', adaptacion: '8', mantenimiento: '10', adquisicion: '12', series: '3' },
+          { name: 'Estocada ISO + Press Hombro', desc: 'HIIT metabólico', adaptacion: '4/4', mantenimiento: '6/6', adquisicion: '8/8', series: '3' },
+          { name: 'CORE Anti Lateral', desc: 'Estabilidad', adaptacion: '4/4', mantenimiento: '6/6', adquisicion: '8/8', series: '3' },
+          { name: 'CORE Anti Extensión', desc: 'Estabilidad', adaptacion: '2', mantenimiento: '3', adquisicion: '4', series: '3' },
+          { name: 'CORE Rotacional', desc: 'Estabilidad', adaptacion: '2', mantenimiento: '3', adquisicion: '4', series: '3' },
+        ]
+      }
+    };
+
+    const rivals = [
+      'Juventud', 'Peñarol', 'Progreso', 'City Torque', 'Colón', 'La Luz', 'Wanderers',
+      'Liverpool', 'Racing', 'River Plate', 'Cerro Largo', 'Central Español', 'Nacional',
+      'Oriental', 'Atlético Florida', 'Uruguay', 'Deportivo', 'Cerrito', 'Rentistas',
+      'Tacuarembó', 'Artigas', 'Rampla', 'Fénix', 'Albion', 'Defensor', 'Boston River'
+    ];
+
+    // ---------- 2. STATE ----------
+    let currentWeek = 1;
+    let currentStrengthTab = 'preventivo';
+    let currentMicroFilter = 'adaptacion';
+    let annualRows = [];
+
+    // ---------- 3. TAB NAVIGATION ----------
+    function switchTab(tabId) {
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('tab-active', 'text-white');
+        btn.classList.add('text-gray-400');
+      });
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      activeBtn.classList.add('tab-active', 'text-white');
+      activeBtn.classList.remove('text-gray-400');
+    }
+
+    // ---------- 4. RENDER DASHBOARD ----------
+    function renderDashboard() {
+      // Summary Table
+      const tbody = document.getElementById('summary-table-body');
+      tbody.innerHTML = pretemporadaData.map(w => `
+        <tr class="hover:bg-depor-panel/60 transition">
+          <td class="p-3 font-bold text-white">${w.label}</td>
+          <td class="p-3 text-gray-300">${w.phase}</td>
+          <td class="p-3 font-semibold text-white">${w.volKm}</td>
+          <td class="p-3 text-emerald-400 font-semibold">${w.aerobic}</td>
+          <td class="p-3">${w.dist.gen}%</td>
+          <td class="p-3 text-sky-400">${w.dist.dir}%</td>
+          <td class="p-3 text-amber-400">${w.dist.esp}%</td>
+          <td class="p-3 text-red-400 font-bold">${w.dist.comp}%</td>
+        </tr>
+      `).join('');
+
+      // Chart 1: Volume KM & Aerobic m
+      new Chart(document.getElementById('chartVolume'), {
+        type: 'bar',
+        data: {
+          labels: pretemporadaData.map(w => `Sem ${w.week}`),
+          datasets: [
+            {
+              label: 'Vol. Aeróbico (m)',
+              data: pretemporadaData.map(w => w.aerobicNum),
+              backgroundColor: 'rgba(22, 163, 74, 0.7)',
+              borderColor: '#16A34A',
+              borderWidth: 1,
+              borderRadius: 6,
+              yAxisID: 'y1',
+              order: 2
+            },
+            {
+              label: 'Vol. Total Prom. (KM)',
+              data: pretemporadaData.map(w => w.volAvg),
+              type: 'line',
+              borderColor: '#DC2626',
+              backgroundColor: '#DC2626',
+              borderWidth: 3,
+              tension: 0.35,
+              pointRadius: 5,
+              yAxisID: 'y',
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#D1D5DB', font: { size: 11 } } }
+          },
+          scales: {
+            x: { ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(55,65,81,0.3)' } },
+            y: {
+              type: 'linear', position: 'left',
+              title: { display: true, text: 'KM', color: '#F87171', font: { size: 11 } },
+              ticks: { color: '#F87171' }, grid: { color: 'rgba(55,65,81,0.3)' }
+            },
+            y1: {
+              type: 'linear', position: 'right',
+              title: { display: true, text: 'Metros', color: '#4ADE80', font: { size: 11 } },
+              ticks: { color: '#4ADE80' }, grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+
+      // Chart 2: Stacked Distribution
+      new Chart(document.getElementById('chartDistribution'), {
+        type: 'bar',
+        data: {
+          labels: pretemporadaData.map(w => `Sem ${w.week}`),
+          datasets: [
+            { label: 'Generales (%)', data: pretemporadaData.map(w => w.dist.gen), backgroundColor: '#6B7280' },
+            { label: 'Dirigidas (%)', data: pretemporadaData.map(w => w.dist.dir), backgroundColor: '#0EA5E9' },
+            { label: 'Especiales (%)', data: pretemporadaData.map(w => w.dist.esp), backgroundColor: '#F59E0B' },
+            { label: 'Competitivas (%)', data: pretemporadaData.map(w => w.dist.comp), backgroundColor: '#DC2626' },
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#D1D5DB', font: { size: 11 } } } },
+          scales: {
+            x: { stacked: true, ticks: { color: '#9CA3AF' }, grid: { display: false } },
+            y: { stacked: true, max: 100, ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(55,65,81,0.3)' } }
+          }
+        }
+      });
+    }
+
+    // ---------- 5. RENDER PRETEMPORADA ----------
+    function renderWeekSelector() {
+      const container = document.getElementById('week-selector');
+      container.innerHTML = pretemporadaData.map(w => `
+        <button onclick="selectWeek(${w.week})" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          w.week === currentWeek
+            ? 'bg-depor-red text-white shadow'
+            : 'bg-depor-card text-gray-300 border border-depor-border hover:border-depor-green'
+        }">
+          S${w.week}
+        </button>
+      `).join('');
+    }
+
+    function selectWeek(weekNum) {
+      currentWeek = weekNum;
+      renderWeekSelector();
+      renderSelectedWeek();
+    }
+
+    function renderSelectedWeek() {
+      const w = pretemporadaData.find(item => item.week === currentWeek);
+      document.getElementById('week-header-card').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-depor-red text-white">${w.label}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-depor-green/20 text-green-400 border border-green-700/40">${w.phase}</span>
+              <span class="text-xs text-gray-400">Carga: <strong class="text-white">${w.p}</strong></span>
+            </div>
+            <p class="text-sm text-gray-300">
+              Volumen Total: <strong class="text-white">${w.volKm}</strong> · Volumen Aeróbico: <strong class="text-emerald-400">${w.aerobic}</strong>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-depor-panel border border-depor-border">Gen: <strong>${w.dist.gen}%</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-depor-panel border border-sky-700/40 text-sky-400">Dir: <strong>${w.dist.dir}%</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-depor-panel border border-amber-700/40 text-amber-400">Esp: <strong>${w.dist.esp}%</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-depor-panel border border-red-700/40 text-red-400">Comp: <strong>${w.dist.comp}%</strong></span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('week-daily-grid').innerHTML = w.days.map(d => {
+        const isOff = d.tech === 'OFF' || d.phys === 'LIBRE';
+        return `
+          <div class="bg-depor-card border ${isOff ? 'border-depor-border/50 opacity-75' : 'border-depor-border hover:border-depor-green'} rounded-xl p-3.5 flex flex-col justify-between transition">
+            <div>
+              <div class="flex items-center justify-between border-b border-depor-border/60 pb-2 mb-2">
+                <span class="text-xs font-extrabold text-white uppercase">${d.day}</span>
+                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${d.km === '—' ? 'bg-gray-800 text-gray-400' : 'bg-depor-green/20 text-green-400'}">${d.km}</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block">Físico</span>
+                  <p class="text-gray-200 leading-snug mt-0.5">${d.phys}</p>
+                </div>
+                <div>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block">Téc / Tác</span>
+                  <p class="${d.tech.includes('Doble') || d.tech.includes('Amistoso') || d.tech.includes('Competencia') ? 'text-red-400 font-semibold' : 'text-gray-300'} leading-snug mt-0.5">${d.tech}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- 6. RENDER EVALUACIONES & YO-YO ----------
+    function getVamGroup(vam) {
+      if (vam >= 17.5) return { name: 'Verde', cls: 'badge-verde' };
+      if (vam >= 16.0) return { name: 'Amarillo', cls: 'badge-amarillo' };
+      if (vam >= 14.5) return { name: 'Naranja', cls: 'badge-naranja' };
+      return { name: 'Rojo', cls: 'badge-rojo' };
+    }
+
+    function renderEvaluaciones() {
+      const counts = { Verde: 0, Amarillo: 0, Naranja: 0, Rojo: 0 };
+      const tbody = document.getElementById('yoyo-table-body');
+      tbody.innerHTML = yoyoRecords.map((r, i) => {
+        const grp = getVamGroup(r.vam);
+        counts[grp.name]++;
+        return `
+          <tr class="hover:bg-depor-panel/60 transition">
+            <td class="p-2.5 text-gray-400 font-semibold">${i + 1}</td>
+            <td class="p-2.5 text-white font-semibold">${r.nivel !== null ? r.nivel.toFixed(1) : '—'}</td>
+            <td class="p-2.5 font-bold text-white">${r.vam.toFixed(1).replace('.', ',')}</td>
+            <td class="p-2.5"><span class="${grp.cls} px-2 py-0.5 rounded-full text-[11px] font-semibold">${grp.name}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      new Chart(document.getElementById('chartVam'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Verde (≥17,5)', 'Amarillo (16–17)', 'Naranja (14,5–15,5)'],
+          datasets: [{
+            data: [counts.Verde, counts.Amarillo, counts.Naranja],
+            backgroundColor: ['#16A34A', '#EAB308', '#F97316'],
+            borderColor: '#1F2937',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#D1D5DB', font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Load localStorage annual data
+      const saved = localStorage.getItem('depor_annual_2027' + SUF);
+      if (saved) {
+        try { annualRows = JSON.parse(saved); } catch (e) { annualRows = []; }
+      }
+      if (annualRows.length === 0) {
+        annualRows = [
+          { name: 'Jugador 1', pMar: '', pJun: '', pSep: '', pDic: '', cMar: '', cJul: '', cNov: '', press: '', dom: '', hip: '', sent: '' },
+          { name: 'Jugador 2', pMar: '', pJun: '', pSep: '', pDic: '', cMar: '', cJul: '', cNov: '', press: '', dom: '', hip: '', sent: '' }
+        ];
+      }
+      PLANTEL.forEach((j, i) => { if (annualRows[i] && /^Jugador \d+$/.test(annualRows[i].name)) annualRows[i].name = j.nombre; });
+      while (annualRows.length < 31) annualRows.push({ name: PLANTEL[annualRows.length]?.nombre || `Jugador ${annualRows.length + 1}`, pMar: '', pJun: '', pSep: '', pDic: '', cMar: '', cJul: '', cNov: '', press: '', dom: '', hip: '', sent: '' });
+      renderAnnualTable();
+    }
+
+    function renderAnnualTable() {
+      const tbody = document.getElementById('annual-table-body');
+      tbody.innerHTML = annualRows.map((row, idx) => `
+        <tr class="hover:bg-depor-panel/40">
+          <td class="p-1.5 sticky left-0 bg-depor-card z-10">
+            <input type="text" value="${row.name}" onchange="updateAnnual(${idx},'name',this.value)" class="w-full bg-depor-panel border border-depor-border rounded px-2 py-1 text-white text-xs" />
+          </td>
+          ${['pMar','pJun','pSep','pDic','cMar','cJul','cNov','press','dom','hip','sent'].map(field => `
+            <td class="p-1.5">
+              <input type="text" value="${row[field] || ''}" onchange="updateAnnual(${idx},'${field}',this.value)" placeholder="—" class="w-16 bg-depor-panel border border-depor-border rounded px-1.5 py-1 text-center text-gray-200 text-xs" />
+            </td>
+          `).join('')}
+          <td class="p-1.5 text-center">
+            <button onclick="deleteAnnualRow(${idx})" class="text-red-400 hover:text-red-300 p-1" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateAnnual(idx, field, val) {
+      annualRows[idx][field] = val;
+    }
+
+    function addAnnualRow() {
+      annualRows.push({ name: PLANTEL[annualRows.length]?.nombre || `Jugador ${annualRows.length + 1}`, pMar: '', pJun: '', pSep: '', pDic: '', cMar: '', cJul: '', cNov: '', press: '', dom: '', hip: '', sent: '' });
+      renderAnnualTable();
+    }
+
+    function deleteAnnualRow(idx) {
+      annualRows.splice(idx, 1);
+      renderAnnualTable();
+    }
+
+    function saveAnnualData() {
+      localStorage.setItem('depor_annual_2027' + SUF, JSON.stringify(annualRows));
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2500);
+    }
+
+    // ---------- 7. RENDER FUERZA, PREVENCIÓN & HIIT ----------
+    function switchStrengthTab(key) {
+      currentStrengthTab = key;
+      document.querySelectorAll('.st-btn').forEach(btn => {
+        btn.className = 'st-btn bg-depor-card text-gray-300 hover:text-white border border-depor-border px-3 py-1.5 rounded-lg text-xs font-semibold transition';
+      });
+      document.getElementById(`st-${key}`).className = 'st-btn bg-depor-red text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition';
+      renderStrengthTable();
+    }
+
+    function setMicroFilter(filter) {
+      currentMicroFilter = filter;
+      document.querySelectorAll('.mf-btn').forEach(btn => {
+        btn.classList.remove('subtab-active');
+        btn.classList.add('text-gray-300');
+      });
+      const active = document.getElementById(`mf-${filter}`);
+      active.classList.add('subtab-active');
+      active.classList.remove('text-gray-300');
+      renderStrengthTable();
+    }
+
+    function renderStrengthTable() {
+      const data = strengthData[currentStrengthTab];
+      const labels = { adaptacion: 'Regenerativo / Adaptación', mantenimiento: 'Mantenimiento', adquisicion: 'Adquisición' };
+      document.getElementById('strength-title').textContent = data.title;
+      document.getElementById('strength-badge').textContent = labels[currentMicroFilter];
+      document.getElementById('strength-table-body').innerHTML = data.exercises.map(ex => `
+        <tr class="hover:bg-depor-panel/60 transition">
+          <td class="p-3 font-semibold text-white">${ex.name}</td>
+          <td class="p-3 text-gray-400">${ex.desc}</td>
+          <td class="p-3 text-center font-bold text-green-400">${ex[currentMicroFilter]}</td>
+          <td class="p-3 text-center text-gray-200 font-semibold">${ex.series}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------- 8. RENDER RIVALS ----------
+    function renderRivals() {
+      document.getElementById('rivals-list').innerHTML = rivals.map(r => `
+        <span class="px-3 py-1.5 rounded-lg bg-depor-panel border border-depor-border text-xs font-medium text-gray-200 hover:border-depor-red transition">
+          <i class="fa-solid fa-shield text-depor-green mr-1.5 text-[10px]"></i>${r}
+        </span>
+      `).join('');
+    }
+
+    // ---------- 9. INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      renderWeekSelector();
+      renderSelectedWeek();
+      renderEvaluaciones();
+      renderStrengthTable();
+      renderRivals();
+    });
+  </script>
+<!-- Pestaña Jugadores -->
+  <script>
+  (() => {
+    const LINK = 'https://claude.ai/artifact/6JaP3TuPMFo5TRJJaMGDhV';
+    const KEY = 'depor_jugadores' + SUF;
+    const CAMPOS = { nombre:'Jugador', nacimiento:'Nacimiento', posicion:'Posición', pierna:'Pierna', peso:'Peso (kg)', altura:'Altura (cm)', celular:'Celular', emergencia:'Emergencia', lesiones:'Lesiones' };
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    let lista = [];
+    try { lista = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+    document.querySelector('header nav').insertAdjacentHTML('beforeend',
+      `<button onclick="switchTab('jugadores')" id="nav-jugadores" class="tab-btn text-gray-400 hover:text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-users text-sky-400"></i> Jugadores</button>`);
+
+    const caja = 'bg-depor-card border border-depor-border rounded-2xl p-5';
+    const boton = 'px-3 py-2 rounded-lg text-white text-xs font-semibold';
+    document.querySelector('main').insertAdjacentHTML('beforeend', `
+      <section id="tab-jugadores" class="hidden space-y-4">
+        <h2 class="text-xl font-bold text-white">Jugadores</h2>
+        <div class="${caja} space-y-3">
+          <p class="text-sm text-gray-300">Link para que cada jugador complete su ficha:</p>
+          <p class="text-xs text-green-400 break-all">${LINK}</p>
+          <button id="j-link" class="${boton} bg-depor-green">Copiar link</button>
+          <textarea id="j-in" rows="4" placeholder="Pegá acá los mensajes que te mandaron (uno o varios)" class="w-full bg-depor-panel border border-depor-border rounded-lg p-2 text-xs"></textarea>
+          <button id="j-add" class="${boton} bg-depor-red">Cargar fichas</button>
+          <button id="j-csv" class="${boton} bg-depor-panel">Descargar planilla (CSV)</button>
+          <p id="j-msg" class="text-xs text-amber-300"></p>
+        </div>
+        <div class="${caja} overflow-x-auto"><table class="w-full text-xs text-left" id="j-tabla"></table></div>
+      </section>`);
+
+    const $ = id => document.getElementById(id);
+    const guardar = () => localStorage.setItem(KEY, JSON.stringify(lista));
+    function pintar() {
+      const clave = n => String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+      const usados = new Set();
+      const filas = PLANTEL.map(p => { const i = lista.findIndex(f => clave(f.nombre) === clave(p.nombre)); if (i >= 0) usados.add(i); return { j: i < 0 ? p : lista[i], i }; });
+      lista.forEach((j, i) => { if (!usados.has(i)) filas.push({ j, i }); });
+      $('j-tabla').innerHTML = '<tr><th class="p-2">#</th>' + Object.values(CAMPOS).map(t => `<th class="p-2">${t}</th>`).join('') + '<th></th></tr>' +
+        filas.map(({ j, i }, n) => `<tr class="border-t border-depor-border"><td class="p-2">${n + 1}</td>` +
+          Object.keys(CAMPOS).map(k => `<td class="p-2 whitespace-nowrap">${esc(j[k]) || '—'}</td>`).join('') +
+          (i >= 0 ? `<td><button data-i="${i}" class="p-2 text-red-400" aria-label="Eliminar"><i class="fa-solid fa-trash"></i></button></td></tr>` : '<td></td></tr>')).join('');
+    }
+
+    $('j-link').onclick = () => navigator.clipboard.writeText(LINK)
+      .then(() => $('j-msg').textContent = 'Link copiado.')
+      .catch(() => $('j-msg').textContent = 'No se pudo copiar: seleccioná el link y copialo.');
+
+    $('j-add').onclick = () => {
+      let n = 0;
+      for (const [, txt] of $('j-in').value.matchAll(/DM1(\{.*\})/g)) {
+        try {
+          const j = JSON.parse(txt);
+          if (!j.nombre) continue;
+          const i = lista.findIndex(x => x.nombre.trim().toLowerCase() === j.nombre.trim().toLowerCase());
+          i < 0 ? lista.push(j) : lista[i] = j;
+          n++;
+        } catch (e) {}
+      }
+      if (n) { guardar(); pintar(); $('j-in').value = ''; }
+      $('j-msg').textContent = n ? `Fichas cargadas: ${n}.` : 'No encontré ninguna ficha. Pegá el mensaje completo.';
+    };
+
+    $('j-tabla').onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const fila = b.closest('tr');
+      if (b.dataset.ok) { lista.splice(b.dataset.i, 1); guardar(); pintar(); return; }
+      b.dataset.ok = 1; b.textContent = '¿Borrar?';
+      setTimeout(pintar, 3000);
+    };
+
+    $('j-csv').onclick = () => {
+      const celda = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+      const filas = [Object.values(CAMPOS), ...lista.map(j => Object.keys(CAMPOS).map(k => j[k]))];
+      const data = '\ufeff' + filas.map(f => f.map(celda).join(';')).join('\n');
+      if (!window.claude) {
+        const l = document.createElement('a');
+        l.href = URL.createObjectURL(new Blob([data], { type: 'text/csv' }));
+        l.download = 'jugadores.csv';
+        l.click();
+        return;
+      }
+      window.claude.use('downloads').then(d => {
+        if (!d) throw 0;
+        return d.save({ filename: 'jugadores.csv', data });
+      }).catch(() => $('j-msg').textContent = 'No se pudo descargar la planilla.');
+    };
+    pintar();
+  })();
+  </script>
+<script>
+(()=>{
+const KEY='depor_tareas'+SUF, BASE=[["Partido Competitivo", 11.0, 11.0, 100.0, 65.0, 2.0, 45.0], ["4vs4 + 2", 4.0, 2.0, 7.0, 7.0, 4.0, 6.0], ["Juego de Posesión + Transición", 10.0, 8.0, 30.0, 40.0, 6.0, 4.0], ["Rondo 6vs3", 6.0, 3.0, 15.0, 15.0, 4.0, 2.0], ["Posesión", 6.0, 5.0, 25.0, 15.0, 6.0, 2.0], ["7vs7 + 2", 7.0, 8.0, 40.0, 40.0, 4.0, 6.0]];
+let T=BASE; try{T=JSON.parse(localStorage.getItem(KEY))||BASE}catch(e){}
+const L=Math.log, F=[g=>19.243*L(g)-5.029,g=>7.0421*L(g)-15.255,g=>.018*g-.844,g=>.001*g-.046,g=>1.321*L(g)-.629,g=>.212*L(g)-.23,g=>1.157*L(g)-.418,g=>.1041*L(g)-.096];
+const R=['Distancia (m)','Alta potencia (m)','Sprint (m)','Sprints','Acel. (m)','Aceleraciones','Desac. (m)','Desaceleraciones'];
+const fmt=n=>n.toLocaleString('es-UY',{maximumFractionDigits:1});
+const tipo=(g,d)=>{const t=d<=4?0:d<=8?1:d<=14?2:d<=20?3:-1;if(t<0)return'—';
+ const z=g<50?0:g<100?1:g<200?2:3;
+ return[['Fuerza 1','Fuerza 2','Act./Rec. 2','Act./Rec. 4'],['Fuerza 3','Fuerza 4','Act./Rec. 1','Act./Rec. 3'],['Resistencia 2','Resistencia 4','Velocidad 4','Velocidad 2'],['Resistencia 1','Resistencia 3','Velocidad 3','Velocidad 1']][z][t];};
+const calc=r=>{const d=+r[1]+ +r[2],g=r[3]*r[4]/d,min=r[5]*r[6],ok=d>0&&g>0;
+ return{d,g:ok?g:0,tipo:ok?tipo(g,d):'—',min,v:F.map(f=>ok?Math.max(0,f(g)*min):0)};};
+const box=document.getElementById('tab-calc');
+box.innerHTML='<h2 class="text-xl font-bold text-white">Calculadora de tareas</h2><p class="text-xs text-gray-400">Fórmulas de tu planilla. Si un resultado da negativo, se muestra 0. Marcá Sumar para armar la sesión.</p><p id="c-tot" class="text-sm font-bold text-green-400"></p><button id="c-add" class="px-3 py-2 rounded-lg bg-depor-green text-white font-semibold">Agregar tarea</button><div class="overflow-x-auto"><table><thead><tr>'+['Sumar','Tarea','Atac.','Def.','Largo','Ancho','Series','Min','Jug.','m²/jug.','Tipo','Tiempo',...R].map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody></tbody></table></div>';
+const body=box.querySelector('tbody'), esc=v=>String(v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const celdas=c=>[c.d,fmt(c.g),c.tipo,fmt(c.min),...c.v.map(fmt)];
+function total(){let t=Array(9).fill(0);
+ body.querySelectorAll('tr').forEach((tr,i)=>{if(tr.querySelector('[type=checkbox]').checked){const c=calc(T[i]);[c.min,...c.v].forEach((x,k)=>t[k]+=x);}});
+ document.getElementById('c-tot').textContent='Sesión: '+['Tiempo (min)',...R].map((n,k)=>`${n} ${fmt(t[k])}`).join(' · ');}
+function pintar(){body.innerHTML=T.map((r,i)=>`<tr><td><input type="checkbox" aria-label="Sumar"></td>`+r.map((v,k)=>`<td><input data-i="${i}" data-k="${k}" value="${esc(v)}" ${k?'type="number" min="0" step="any"':''} class="bg-depor-panel rounded px-1 ${k?'w-14':'w-40'}" aria-label="Dato"></td>`).join('')+celdas(calc(r)).map(x=>`<td class="out">${x}</td>`).join('')+'</tr>').join('');total();}
+body.addEventListener('input',e=>{const {i,k}=e.target.dataset;if(i!==undefined){T[i][k]=e.target.value;
+ const out=e.target.closest('tr').querySelectorAll('.out');celdas(calc(T[i])).forEach((x,n)=>out[n].textContent=x);
+ try{localStorage.setItem(KEY,JSON.stringify(T))}catch(err){}}total();});
+document.getElementById('c-add').onclick=()=>{T.push(['Nueva tarea',0,0,0,0,1,1]);pintar();};
+pintar();
+})();
+</script>
+<script>
+(() => {
+  const dest = document.getElementById('tab-microciclos');
+  const meso = document.getElementById('tab-meso');
+  const tabla = [...meso.querySelectorAll('table')].find(t => t.textContent.includes('Carga total'));
+  const filas = [...tabla.rows].slice(1).filter(r => !r.cells[0].textContent.startsWith('Meso'));
+  window.HIST = filas.map(r => ({ n: r.cells[0].textContent, met: Number(r.cells[10].textContent.replace(/\./g,'')) || 0, carga: Number(r.cells[11].textContent.replace(/\./g,'')) || 0, min: Number(r.cells[9].textContent.replace(/\./g,'')) || 0 }));
+  ['micro', 'meso'].forEach(k => {
+    const sec = document.getElementById('tab-' + k), div = document.createElement('div');
+    div.className = 'rest space-y-3';
+    div.append(...sec.children);
+    dest.append(div);
+    sec.remove();
+    document.getElementById('nav-' + k).remove();
+  });
+  document.getElementById('nav-microciclos').lastChild.textContent = ' Microciclos';
+})();
+</script>
+<script>
+(()=>{
+const KEY='pf_micros'+SUF, DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=id=>document.getElementById(id), num=t=>Number(String(t).replace(/\./g,'').replace(',','.'))||0;
+let M=[]; try{M=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+let edit=null, charts=[];
+const inp='bg-depor-panel border border-depor-border rounded px-2 py-1 text-sm text-white w-full', btn='px-3 py-2 rounded-lg text-white text-xs font-semibold', caja='bg-depor-card border border-depor-border rounded-xl p-3';
+const nav=(id,t)=>document.querySelector('header nav').insertAdjacentHTML('beforeend',`<button onclick="switchTab('${id}')" id="nav-${id}" class="tab-btn text-gray-400 px-3.5 py-2.5 text-xs sm:text-sm font-semibold rounded-t-lg whitespace-nowrap">${t}</button>`);
+nav('crear','Armar microciclo'); nav('anual','Planificación anual');
+const campo=(k,t,type='number')=>`<label class="text-xs text-gray-400">${t}<input data-k="${k}" type="${type}" min="0" class="${inp}"></label>`;
+document.querySelector('main').insertAdjacentHTML('beforeend',`
+<section id="tab-crear" class="hidden space-y-3"><h2 class="text-xl font-bold text-white">Armar microciclo</h2>
+<div class="grid grid-cols-2 gap-2"><label class="text-xs text-gray-400">Lunes de la semana<input id="m-fecha" type="date" class="${inp}"></label><label class="text-xs text-gray-400">Rival<input id="m-rival" class="${inp}"></label></div>
+${DIAS.map(d=>`<details class="${caja} dia"><summary class="font-bold text-white cursor-pointer">${d}</summary><div class="space-y-2 mt-2">
+${campo('obj','Orientación u objetivo','text')}
+${[1,2,3,4,5].map(n=>`<div class="tarea"><div class="t-cab"><b>${n}</b><input data-t="n" list="m-tareas" class="${inp}" placeholder="Nombre de la tarea" aria-label="Nombre de la tarea ${n}"></div><div class="t-grid">${[['largo','Largo (m)'],['ancho','Ancho (m)'],['min','Minutos'],['esp','Especificidad'],['met','Metros']].map(([k,t])=>`<label>${t}<input data-t="${k}" type="number" min="0" step="any" inputmode="decimal" class="${inp}"></label>`).join('')}</div><p class="m-ve"></p></div>`).join('')}
+<p class="m-res text-sm font-bold text-green-400"></p>
+<details><summary class="text-xs text-white cursor-pointer">RPE de cada jugador (0 a 10)</summary><div class="grid grid-cols-3 gap-2 mt-2">${Array.from({length:31},(_,i)=>`<label class="text-xs text-gray-400"><span class="m-nom"></span><input data-r="${i}" type="number" min="0" max="10" step="any" class="${inp}"></label>`).join('')}</div></details></div></details>`).join('')}
+<datalist id="m-tareas"></datalist>
+<button id="m-save" class="${btn} bg-depor-green">Guardar en planificación anual</button> <button id="m-new" class="${btn} bg-depor-card">Limpiar</button><p id="m-msg" class="text-xs text-amber-300"></p></section>
+<section id="tab-anual" class="hidden space-y-4"><h2 class="text-xl font-bold text-white">Planificación anual</h2><div id="a-graf" class="space-y-4"></div><h3 class="font-bold text-white">Microciclos guardados</h3><div id="a-lista" class="space-y-2"></div></section>`);
+const dias=[...document.querySelectorAll('#tab-crear .dia')], F=(d,k)=>d.querySelector(`[data-k="${k}"]`);
+const NIV={"- JDP": 7.0, "-30´ Activación": 2.0, "3 Zonas + finalización": 8.0, "3-4-4-3": 7.0, "3er Hombre Chico": 7.0, "4 Carriles": 4.0, "4vs2": 7.0, "4vs2 +2": 6.0, "4vs3": 7.0, "6vs2": 5.0, "6vs3 + 3": 6.0, "6vs4": 7.0, "6vs5": 7.0, "6vs6": 8.0, "8vs4": 6.0, "8vs8 + 8": 7.0, "ABP": 6.0, "Abp Con Op.": 6.0, "ABP con op.": 6.0, "ABP Of.": 5.0, "ABP Sin op.": 5.5, "ABP sin op.": 5.5, "ABP Sin Op.": 5.5, "Acciones Velocidad": 2.0, "Act. / Fuerza Contraste": 2.0, "Act. / Fuerza Potencia": 1.0, "Act. Competitiva": 2.0, "Act. Competitva": 2.0, "Act. CORE e Isquio": 1.0, "Act. Zona Media": 0.5, "Actiación": 2.0, "Activacion": 1.0, "Activacion + Ludico": 2.0, "Activacion Zona Media": 1.0, "Activación": 2.0, "Activación - Vel. Agilidad": 20.0, "Activación Competitiva": 2.0, "Activación con Pelota": 2.0, "Activación Duplas": 2.0, "Activación Pelota de a 4": 2.0, "Activación Y Fuerza": 2.0, "Activación y Fueza": 2.0, "Activación y ludico": 2.0, "Activación y Ludico": 2.0, "Activación y Vel.": 2.0, "Activación/Socioafectivo": 2.0, "Actvación": 2.0, "Aerobico Reg. (Jug +60)": 1.0, "Amistoso Vs Liffa": 10.0, "Analiticos Of y Def": 7.0, "Ataque": 7.0, "Ataque a la linea": 7.0, "Ataque a la Linea": 7.0, "Caminata y Estiramiento (Jug +60')": 1.0, "Caminata y Flex (Jug +60')": 1.0, "Cicruito de Pases": 4.0, "Cir. Core e Iso": 1.0, "Cir. Preventivo": 2.0, "Circ. CORE x3": 2.0, "CIRC. DE PASES": 4.0, "Circ. de Pases": 4.0, "Circ. ISO T.I. - T.S.": 2.0, "Circ. Prev. / Tec. de Carrera": 1.0, "Circ. Prev. Rodilla": 2.0, "Circ. T.S. / ISOS T.I.": 2.0, "CIRC. ZONA MEDIA E ISOS": 2.0, "Circuilacion + Fin.": 7.0, "Circuilaciones Of.": 7.0, "Circuiro Dirigido": 2.0, "Circuito de Pase": 4.0, "Circuito de Pase Posicional": 4.0, "Circuito de Pases": 4.0, "Circuito de pases": 4.0, "Circuito de Pases (Jug. -30´)": 4.0, "Circuito de Pases + 4vs2": 4.0, "Circuito de Pases + Fin": 4.0, "Circuito Dirigido": 2.5, "Circuito Estabilidad": 1.0, "Circuito Fuerza Estructural": 1.5, "Circuito Potencia": 1.0, "Circulacion + Fin": 7.0, "Circulaciones + Fin.": 7.0, "Combinaciones OF": 7.0, "Combinaciones Of.": 6.0, "Conservacion 3 colores": 7.0, "Conservacion Lado Opusto": 7.0, "Coordi - Agilidad": 2.0, "Coordinacion + Acc (16r x 8m)": 2.0, "Coordinacion Velocidad": 2.0, "Coordinación y Vel-": 2.0, "CORE + T.S + ISO T.I.": 1.0, "CORE - Tren Superior": 2.0, "CORE Bandas": 2.0, "CORE Inesp.": 4.0, "Cuadrado de Finalización": 7.0, "Definiciomes": 5.0, "Definiciones": 4.0, "Definición": 5.0, "Definición (Arcos paralelos)": 4.0, "Doble Area": 8.0, "Doble Area (Jug. -30')": 8.0, "Doble Area (Jug. -30´)": 8.0, "Doble Area (jug. -30´)": 8.0, "Doble de Area": 7.5, "Duelos": 7.0, "Duelos 1vs1": 7.0, "Duelos 1vs1 / 3vs2": 7.0, "Duelos 1vs1 2vs1 3vs2": 7.0, "Duelos 1vs1 a 3vs2": 7.0, "Duelos 2vs1 a 3vs2": 7.0, "Duelos 3vs2 a 4vs3": 7.0, "Duelos 3vs3": 7.0, "Entrada en Calor": 1.0, "Est. T.S. + ISO T.I.": 2.0, "F.H + Rondo 6vs2": 4.5, "Finalizaciones 10 vs 1": 6.5, "Finalizaciones Simples": 4.0, "Flexibilidad": 1.0, "Fuerza / Potencia": 2.0, "Fuerza en Sala": 2.0, "Fuerza Estructural": 1.0, "Fuerza Salud": 2.0, "Fuerza/ Potencia": 2.0, "Fuerza/Potencia": 1.0, "Futbol": 9.0, "Futbol 70mts": 9.0, "Futbol 80 mts": 9.0, "Futbol Cancha Completa": 9.0, "Futbol interno": 9.0, "Futbol Reducido": 8.0, "Futbol Reducido (-30')": 8.0, "Futbol T. Reducido": 6.5, "Futbol Tactico": 6.5, "Futbol tactico": 6.5, "Futbol tatico": 6.5, "Futbol vs Cuarta": 9.5, "Fútbol": 9.0, "Fútbol Interno": 9.0, "Fútbol Reducido": 8.0, "Fútbol Reducido 7vs7": 8.0, "Fútbol tactico": 6.5, "Fútbol Tactico": 6.5, "Fútbol Tatico": 6.5, "Fútbol Táctico": 6.5, "Fútbol táctico": 6.5, "JDP": 7.0, "JDP + finalización": 8.0, "JDP + Transición": 8.0, "JDP 2 zonas": 7.0, "JDP 3 zonas": 7.0, "JDP 3er hombre": 7.0, "JDP 3er hombre + Fin.": 8.5, "JDP CHICO": 7.0, "JDP Cuadrado": 7.0, "JDP Lado Opuesto": 6.0, "JDP Media cancha": 7.0, "JDS": 8.0, "JDS 2 zonas": 8.0, "JDS 3 zonas": 7.0, "JDS 3 Zonas": 7.0, "JDS 3 Zonas + Fin": 8.0, "JDS Cuadrado": 8.0, "JDS Fin. por fuera": 8.0, "JDS grande": 8.0, "JDS MEDIO": 8.0, "JDS Partido": 8.5, "JDS reducido": 7.0, "JDS Salidas": 8.0, "JDS Transiciones": 8.0, "Juego 6vs3 + Fin": 6.5, "Juego de Definiciones": 4.0, "Juego de Posesion": 7.0, "Juego de Posesión": 7.0, "Juego por zonas": 6.0, "Juegos de Posesión": 7.0, "Jug +60 Caminata y Flex.": 1.0, "Jug. +60´ Caminar y trote": 1.0, "JUGADORES CON 1ERA": 1.0, "LIBRE": 1.0, "Ludico": 2.0, "Lúdico": 2.0, "MCO y Sub Aerobico (-60´)": 1.0, "Monito / Reacción": 2.0, "Moviliad / Tec. Carrera": 2.0, "Moviliad Guiada": 1.0, "Movilidad": 1.0, "Movilidad + Activación": 1.0, "Movilidad + CORE": 1.0, "Movilidad - Circ. ISO y CORE": 1.0, "Movilidad - CORE - Potencia": 1.0, "Movilidad / CIR. CORE": 1.0, "Movilidad con pelota": 2.0, "Movilidad F y D": 1.0, "Movilidad guiada": 1.0, "Movilidad Guiada": 2.0, "Movilidad y activacion": 2.0, "Movilidad y Activacion": 1.0, "Movilidad y Activación": 1.0, "Movilidad y Ativación": 1.0, "Movilidad y Ludico": 2.0, "Movilidad y Preventivo": 0.4, "Movilidad y Zona Media": 1.0, "Octagono": 8.0, "Partido Situación": 8.5, "Pelota de a 2": 2.0, "Pelota de a dos - Agilidad": 2.0, "Posesión": 6.0, "Posesión + T.": 6.0, "Posesión 10 vs 5": 7.0, "Posesión chico": 6.0, "Posesión de Balon": 7.0, "Posesión de balón": 7.0, "Posesión Grande": 6.0, "Posesión grande": 7.0, "Potencia alactica": 2.0, "Preestablecidad Of.": 5.5, "Preestablecidas": 5.5, "Preestablecidas Of.": 5.5, "Preestbecidas de ataque": 5.5, "Prev / CoD Analitico": 2.0, "Prev / Potencia": 2.0, "Prev / Tec de Carrera": 2.0, "Prev Rodilla / Fuerza Contraste": 2.0, "Prev. / Tec Carrera": 2.0, "Prev. / Tec. de Carrera": 2.0, "Prev. Eslabones Debiles": 2.0, "Prev. Rodilla + F/C": 1.4, "Prev. Rodilla / Contraste": 1.0, "Preventivo": 1.0, "Preventivo + CORE": 1.0, "Preventivo + F/P": 2.0, "Preventivo - F/P": 2.0, "Preventivo - Potencia": 1.4, "Preventivo Rodilla": 1.0, "Preventivo Rodilla + Fuerza H.": 1.0, "Preventivos / Potencia": 2.0, "Recreativo Informal": 9.0, "Reducido": 8.0, "Reducido 7vs7": 7.5, "Reducidos": 8.0, "Reducidos 7vs7": 8.0, "Regenerativo (Jug. +60´)": 1.0, "Rondo 3er hombre": 4.5, "Rondo 3er hombre (5vs2)": 4.5, "Rondo 3vs1": 4.5, "Rondo 4vs1": 4.5, "Rondo 4vs2": 5.0, "Rondo 5vs2 Transición": 4.5, "Rondo con Transicion": 7.0, "Rondo de Transición 5vs3": 4.5, "Rondos": 4.0, "Rondos 3vs1": 4.5, "Rondos 4vs1": 4.5, "Rondos 4vs4 + 3": 4.0, "Rondos 5vs2": 4.5, "Rondos 5vs3": 2.0, "Rueda de Pase": 4.0, "Rueda de Pases": 3.0, "Sala (Regenerativa)": 1.0, "Salidas": 6.5, "Salidas y Presiones": 6.0, "Salidas y presiones": 6.0, "Socioafectivo": 2.0, "SocioAfectivo": 2.0, "Sub Aerobico (+60´)": 1.0, "Tactico": 6.0, "Trote Subaerobico": 1.0, "Vel. Reacción": 2.0, "Walls Drills y Vel. Lineal": 1.0, "Z.M. Inesp + Circ. T.S / ISOS": 1.0, "Zona Media": 1.0, "Zona Media + T.S.": 1.0};
+const nombres=()=>Array.from({length:31},(_,i)=>(typeof annualRows!=='undefined'&&annualRows[i]?.name)||`Jugador ${i+1}`);
+const calcRows=()=>[...document.querySelectorAll('#tab-calc tbody tr')];
+function opciones(){$('m-tareas').innerHTML=[...new Set([...calcRows().map(r=>r.cells[1].querySelector('input').value),...Object.keys(NIV)])].map(n=>`<option value="${esc(n)}">`).join('');
+ const N=nombres(); dias.forEach(d=>d.querySelectorAll('.m-nom').forEach((s,i)=>s.textContent=N[i]));}
+$('nav-crear').addEventListener('click',opciones); opciones();
+const leer=d=>({obj:F(d,'obj').value,t:[...d.querySelectorAll('.tarea')].map(x=>Object.fromEntries([...x.querySelectorAll('[data-t]')].map(i=>[i.dataset.t,i.value]))),rpe:[...d.querySelectorAll('[data-r]')].map(i=>i.value)});
+const datos=d=>{const t=d.t||[], s=k=>t.reduce((a,x)=>a+(+x[k]||0),0), ve=t.reduce((a,x)=>a+(+x.min||0)*(+x.esp||0),0);
+ const r=(d.rpe||[]).filter(v=>v!=='').map(Number), prom=r.length?r.reduce((a,b)=>a+b,0)/r.length:0;
+ return{min:t.length?s('min'):+d.min||0, met:t.length?s('met'):+d.met||0, ve, prom, carga:t.length?Math.round(prom*ve):+d.carga||0};};
+const resumen=d=>{d.querySelectorAll('.tarea').forEach(t=>{const v=k=>+t.querySelector(`[data-t="${k}"]`).value||0;t.querySelector('.m-ve').textContent=`Minutos × especificidad: ${v('min')*v('esp')}`;});const x=datos(leer(d));d.dataset.carga=x.carga;d.dataset.min=x.min;window.chips?.();d.querySelector('.m-res').textContent=`Total del día: ${x.min} min · ${x.met} m · esp. ponderada ${x.min?(x.ve/x.min).toFixed(1):0} · carga del equipo ${x.carga}`;};
+dias.forEach(d=>{d.addEventListener('input',e=>{if(e.target.dataset.t==='n'){const v=e.target.value, x=e.target.closest('.tarea'), set=(k,val)=>x.querySelector(`[data-t="${k}"]`).value=val;
+ if(NIV[v]!==undefined)set('esp',NIV[v]);
+ const r=calcRows().find(r=>r.cells[1].querySelector('input').value===v); if(r){set('largo',r.cells[4].querySelector('input').value);set('ancho',r.cells[5].querySelector('input').value);set('min',num(r.cells[11].textContent));set('met',Math.round(num(r.cells[12].textContent)));}} resumen(d);});});
+function cargar(m){edit=m?m.id:null; $('m-fecha').value=m?.fecha||''; $('m-rival').value=m?.rival||'';
+ dias.forEach((d,i)=>{const g=m?.dias[i]; F(d,'obj').value=g?.obj||'';
+  const t=g?.t||(g?.tareas?[{n:g.tareas,min:g.min,met:g.met}]:[]);
+  d.querySelectorAll('.tarea').forEach((x,j)=>x.querySelectorAll('[data-t]').forEach(c=>c.value=t[j]?.[c.dataset.t]??''));
+  d.querySelectorAll('[data-r]').forEach((c,j)=>c.value=g?.rpe?.[j]??''); resumen(d);});}
+const corta=f=>{const a=new Date(f+'T12:00'),b=new Date(+a+6*864e5);return `${a.getDate()}/${a.getMonth()+1} al ${b.getDate()}/${b.getMonth()+1}`;};
+const suma=(m,k)=>m.dias.reduce((t,d)=>t+datos(d)[k],0);
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(M));return true}catch(e){return false}};
+$('m-save').onclick=()=>{const fecha=$('m-fecha').value;if(!fecha){$('m-msg').textContent='Poné la fecha del lunes.';return;}
+ const lu=new Date(fecha+'T12:00');lu.setDate(lu.getDate()-(lu.getDay()+6)%7);
+ const m={id:edit||Date.now(),fecha:lu.toLocaleDateString('sv'),rival:$('m-rival').value,dias:dias.map(leer)};
+ M=M.filter(x=>x.id!==m.id&&x.fecha!==m.fecha).concat(m).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ const ok=guardar(); cargar(); $('m-msg').textContent=ok?'Guardado en Planificación anual.':'No se pudo guardar en este navegador.'; pintar();};
+window.editarSemana=f=>{const m=M.find(x=>x.fecha===f);cargar(m);if(!m)$('m-fecha').value=f;opciones();switchTab('crear');window.chips?.();};
+$('m-new').onclick=()=>{cargar();$('m-msg').textContent='';};
+function pintar(){
+ $('a-lista').innerHTML=M.length?M.map(m=>`<details class="${caja}"><summary class="text-white font-bold cursor-pointer">${corta(m.fecha)} ${esc(m.rival)} · ${suma(m,'min')} min · ${suma(m,'met')} m · carga ${suma(m,'carga')}</summary>${m.dias.map((d,i)=>{const x=datos(d);return d.obj||x.min||x.met||d.tareas?`<div class="mt-2 text-xs"><b class="text-green-400">${DIAS[i]}</b> ${esc(d.obj)}${(d.t||[]).filter(t=>t.n||t.min).map(t=>`<p>${esc(t.n)}: ${+t.largo||0}×${+t.ancho||0} m · ${+t.min||0} min × esp. ${+t.esp||0} = ${(+t.min||0)*(+t.esp||0)} · ${+t.met||0} m</p>`).join('')}<p style="white-space:pre-line">${esc(d.tareas)}</p><p class="text-gray-400">${x.min} min · ${x.met} m · RPE medio ${x.prom.toFixed(1)} · carga ${x.carga}</p></div>`:''}).join('')}<details class="mt-2 text-xs"><summary class="text-white">Carga semanal por jugador</summary>${nombres().map((n,j)=>{const c=Math.round(m.dias.reduce((a,d)=>a+(+d.rpe?.[j]||0)*datos(d).ve,0));return c?`<p>${esc(n)}: ${c}</p>`:''}).join('')||'<p>Sin RPE cargado.</p>'}</details><button data-e="${m.id}" class="${btn} bg-depor-green mt-2">Editar</button> <button data-b="${m.id}" class="${btn} bg-depor-red mt-2">Borrar</button></details>`).join(''):'<p class="text-sm text-gray-400">Todavía no guardaste ninguno.</p>';
+ charts.forEach(c=>c.destroy()); $('a-graf').innerHTML='';
+ const todos=(window.HIST||[]).concat(M.map(m=>({n:corta(m.fecha),met:suma(m,'met'),carga:suma(m,'carga'),min:suma(m,'min')})));
+ charts=[['met','Metros','#16A34A'],['carga','Carga total','#DC2626'],['min','Minutos','#F59E0B']].map(([k,t,color])=>{
+  const d=document.createElement('div'); d.style.height='260px'; d.innerHTML='<canvas></canvas>'; $('a-graf').append(d);
+  return new Chart(d.firstChild,{type:'bar',data:{labels:todos.map(x=>x.n),datasets:[{label:t,data:todos.map(x=>x[k]),backgroundColor:color}]},options:{maintainAspectRatio:false}});});
+}
+$('a-lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.e){cargar(M.find(m=>m.id==b.dataset.e));opciones();switchTab('crear');return;}
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tocá otra vez para borrar';return;}
+ M=M.filter(m=>m.id!=b.dataset.b);guardar();pintar();};
+cargar();
+pintar();
+$('nav-anual').addEventListener('click',pintar);
+})();
+</script>
+<script>
+document.title = EQUIPO;
+document.querySelectorAll('.equipo').forEach(e => e.textContent = EQUIPO);
+</script>
+<script>
+// Armado de microciclo: un día a la vez
+(() => {
+  const sec = document.getElementById('tab-crear'), dias = [...sec.querySelectorAll('.dia')];
+  const barra = document.createElement('div');
+  barra.className = 'chips';
+  barra.innerHTML = dias.map((d, i) => `<button type="button" data-d="${i}"></button>`).join('');
+  dias[0].before(barra);
+  const semana = document.createElement('p');
+  semana.className = 'text-sm text-gray-300';
+  barra.before(semana);
+  let actual = 0;
+  window.chips = () => {
+    [...barra.children].forEach((b, i) => {
+      b.className = i === actual ? 'on' : '';
+      b.innerHTML = `${dias[i].querySelector('summary').textContent.slice(0, 3)}<small>${dias[i].dataset.carga || 0}</small>`;
+    });
+    dias.forEach((d, i) => { d.open = i === actual; d.hidden = i !== actual; });
+    const suma = k => dias.reduce((a, d) => a + (+d.dataset[k] || 0), 0);
+    semana.textContent = `Semana: ${suma('min')} min · carga ${suma('carga')}. Elegí un día, completá sus tareas y al final guardá.`;
+  };
+  barra.onclick = e => { const b = e.target.closest('button'); if (b) { actual = +b.dataset.d; chips(); } };
+  chips();
+})();
+
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DIA=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const f=n=>Math.round(n).toLocaleString('es-UY');
+const caja='bg-depor-card border border-depor-border rounded-xl p-3', sel='w-full bg-depor-panel border border-depor-border rounded-lg p-2 text-sm font-bold text-white';
+const nombre=(id,t)=>{const b=$('nav-'+id);b.lastChild.textContent=' '+t;};
+// ---------- CONTROL DE CARGA ----------
+const DIAC=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dm=d=>`${d.getDate()}/${d.getMonth()+1}`;
+const semanas=Array.from({length:52},(_,i)=>{const a=new Date(2027,0,4+7*i,12);return{n:i+1,a,f:iso(a)};});
+window.HIST=[];
+const guardados=()=>{try{return JSON.parse(localStorage.getItem('pf_micros'+SUF))||[]}catch(e){return[]}};
+const cc=$('tab-pretemporada'); nombre('pretemporada','Control de carga');
+const pre=document.createElement('details'); pre.className=caja; pre.innerHTML='<summary class="text-white font-bold cursor-pointer">Pretemporada (8 semanas) y tablas de referencia</summary>';
+const cont=document.createElement('div'); cont.className='space-y-4 mt-3'; cont.append(...cc.children); pre.append(cont);
+const vista=document.createElement('div'); vista.className='space-y-3';
+const grupos=Array.from({length:13},(_,m)=>`<optgroup label="Mesociclo ${m+1}">${semanas.slice(m*4,m*4+4).map(s=>`<option value="${s.n-1}">Microciclo ${s.n} · ${dm(s.a)} al ${dm(new Date(2027,0,10+7*(s.n-1),12))}</option>`).join('')}</optgroup>`).join('');
+vista.innerHTML=`<h2 class="text-xl font-bold text-white">Control de carga 2027</h2><select id="cc-sel" class="${sel}" aria-label="Microciclo">${grupos}</select><div class="flex gap-2"><button id="cc-ant" class="flex-1 ${caja} text-white font-bold">← Anterior</button><button id="cc-sig" class="flex-1 ${caja} text-white font-bold">Siguiente →</button></div><div id="cc-ver" class="space-y-2"></div>`;
+cc.append(vista,pre);
+const ver=()=>{const i=+$('cc-sel').value, s=semanas[i], m=guardados().find(x=>x.fecha===s.f), plan=pretemporadaData[i];
+ const dias=DIAC.map((nom,j)=>{const d=m?.dias[j]||{}, t=(d.t||[]).filter(x=>x.n||x.min), r=(d.rpe||[]).filter(v=>v!=='').map(Number), rpe=r.length?r.reduce((a,b)=>a+b,0)/r.length:0;
+  const min=t.reduce((a,x)=>a+(+x.min||0),0), ve=t.reduce((a,x)=>a+(+x.min||0)*(+x.esp||0),0), met=t.reduce((a,x)=>a+(+x.met||0),0);
+  return{nom,d,t,min,met,rpe,carga:rpe*ve,fecha:new Date(2027,0,4+7*i+j,12),p:plan?.days[j]};});
+ const tot=k=>dias.reduce((a,d)=>a+d[k],0);
+ $('cc-ver').innerHTML=`<p class="text-sm font-bold text-green-400">Mesociclo ${Math.floor(i/4)+1} · Microciclo ${s.n} · ${f(tot('min'))} min · ${f(tot('met'))} m · carga ${f(tot('carga'))}</p>`+dias.map(d=>`<details class="${caja}"><summary class="text-white font-bold cursor-pointer">${d.nom} ${dm(d.fecha)} <span class="text-xs font-normal text-gray-400">${d.t.length?`${f(d.min)} min · carga ${f(d.carga)}`:'sin cargar'}</span></summary><div class="text-xs mt-2 space-y-1">${d.p?`<p class="text-gray-400">Plan de pretemporada: ${esc(d.p.phys)} / ${esc(d.p.tech)}</p>`:''}${d.d.obj?`<p>${esc(d.d.obj)}</p>`:''}${d.t.map(t=>`<p class="border-t border-depor-border pt-1">${esc(t.n)}: ${+t.largo||0}×${+t.ancho||0} m · ${+t.min||0} min × esp. ${+t.esp||0} · ${+t.met||0} m</p>`).join('')}</div></details>`).join('')+`<button id="cc-edit" class="w-full p-3 rounded-xl bg-depor-green text-white font-bold">${m?'Editar':'Armar'} este microciclo</button>`;
+ $('cc-edit').onclick=()=>window.editarSemana(s.f);};
+$('cc-sel').onchange=ver;
+[['cc-ant',-1],['cc-sig',1]].forEach(([id,p])=>$(id).onclick=()=>{$('cc-sel').value=Math.min(51,Math.max(0,+$('cc-sel').value+p));ver();});
+$('nav-pretemporada').addEventListener('click',ver); ver();
+// Se ocultan las tablas de la temporada anterior
+[...document.querySelectorAll('#tab-microciclos .rest')].filter(x=>x.textContent.includes('Carga total')).forEach(x=>x.hidden=true);
+
+// ---------- EVALUACIONES ----------
+window.addEventListener('DOMContentLoaded',()=>{
+ const sec=$('tab-evaluaciones'), TOMAS=[['Ene','Enero'],['Feb','Febrero'],['Ago','Agosto'],['Dic','Diciembre']];
+ const P=[['Fuerza',[['sent','Sentadilla (kg)'],['hip','Hip thrust (kg)'],['press','Press banca (kg)'],['dom','Dominadas (rep.)']]],
+  ['Saltos',[['c','CMJ (cm)'],['h','Horizontal (cm)']]],['Aeróbicas',[['y','Yo-Yo (nivel)'],['v','VAM (km/h)']]],['Control de peso',[['p','Peso (kg)']]]];
+ const viejo=document.createElement('details'); viejo.className=caja; viejo.innerHTML='<summary class="text-white font-bold cursor-pointer">Yo-Yo anterior (registro del PDF)</summary>';
+ viejo.append(sec.children[1]);
+ sec.innerHTML=`<h2 class="text-xl font-bold text-white">Evaluaciones</h2><label class="block text-xs text-gray-400">Toma del año<select id="ev-toma" class="${sel}">${TOMAS.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select></label><div id="ev-cuerpo" class="space-y-2"></div>`;
+ sec.append(viejo);
+ while(annualRows.length<31)annualRows.push({name:`Jugador ${annualRows.length+1}`});
+ const pintar=()=>{const m=$('ev-toma').value, abiertos=[...$('ev-cuerpo').children].map(d=>d.open);
+  $('ev-cuerpo').innerHTML=P.map(([t,cols],n)=>`<details class="${caja}" ${abiertos[n]?'open':''}><summary class="text-white font-bold cursor-pointer">${t}</summary><div class="overflow-x-auto mt-2"><table class="ev"><tr><th>Jugador</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>${annualRows.slice(0,Math.max(31,annualRows.length)).map((r,i)=>`<tr><td><input class="nom" data-i="${i}" data-k="name" value="${esc(r.name)}" aria-label="Jugador"></td>${cols.map(c=>`<td><input data-i="${i}" data-k="${c[0]+m}" value="${esc(r[c[0]+m])}" inputmode="decimal" aria-label="${c[1]}"></td>`).join('')}</tr>`).join('')}</table></div></details>`).join('');};
+ $('ev-cuerpo').addEventListener('input',e=>{const{i,k}=e.target.dataset;annualRows[i][k]=e.target.value;
+  if(k==='name')document.querySelectorAll(`#ev-cuerpo [data-i="${i}"][data-k="name"]`).forEach(x=>{if(x!==e.target)x.value=e.target.value});
+  try{localStorage.setItem('depor_annual_2027'+SUF,JSON.stringify(annualRows))}catch(err){}});
+ $('ev-toma').onchange=pintar; pintar();
+});
+})();
+</script>
+</body>
+</html>
